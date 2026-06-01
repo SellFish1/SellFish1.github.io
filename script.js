@@ -227,4 +227,45 @@
     heading.appendChild(btn);
   });
 
+  /* -------------------------------------------------------
+     6. DARK / LIGHT THEME TOGGLE
+        Reads: localStorage('theme') → OS preference → 'light'
+        Writes: data-theme on <html> + localStorage on click.
+        The initial theme is already applied by the anti-FOUC
+        inline <script> in <head>; this block wires up the
+        button and the OS-change listener.
+     ------------------------------------------------------- */
+  var html        = document.documentElement;
+  var themeBtn    = document.getElementById('themeToggle');
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    if (themeBtn) {
+      themeBtn.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      );
+    }
+  }
+
+  // Sync button label with whatever theme the anti-FOUC script set
+  applyTheme(html.getAttribute('data-theme') || 'light');
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* private browsing */ }
+    });
+  }
+
+  // Respect live OS-level changes only when the user has no saved preference
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+  }
+
 })();
