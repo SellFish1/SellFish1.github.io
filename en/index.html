@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<!--
+  en/index.html — PC Building Guide (English)
+  Purpose   : English version of the PC building guide. Mirrors ../index.html
+              (PT-BR) section by section and keeps the SAME heading ids, so the
+              language switch can jump to the same #section in either version.
+              When you change one page, update the other too.
+  Sections  : Header/Nav | Forums | Planning | Bottlenecks | Components |
+              Connections | Operating System | Footer
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Building Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="alternate" hreflang="pt-BR" href="https://sellfish1.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://sellfish1.github.io/en/" />
+  <!--
+    Anti-FOUC: set data-theme on <html> before first paint so the browser
+    never renders the wrong colour scheme. Runs synchronously in <head>.
+  -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia &&
+                        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored ? stored : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }());
+  </script>
+</head>
+<body>
+
+  <!-- ===== STICKY NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="site-logo">
+        <span class="logo-bracket">[</span>
+        PC<span class="logo-accent">_</span>GUIDE
+        <span class="logo-bracket">]</span>
+      </a>
+
+      <!-- Right-side controls: language switch + theme toggle + hamburger (mobile) -->
+      <div class="header-actions">
+
+        <!-- Language switch: links to the Portuguese version, keeping the current #section -->
+        <a class="lang-toggle" href="../" hreflang="pt-BR" lang="pt-BR" aria-label="Ler esta página em português">PT</a>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+          <!-- Moon — visible in light mode (click to go dark) -->
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun — visible in dark mode (click to go light) -->
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1"     x2="12" y2="3"/>
+            <line x1="12" y1="21"    x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22"   x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1"  y1="12" x2="3"  y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"/>
+            <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <!-- Hamburger toggle (mobile only) -->
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#comunicacao" class="nav-link"><span class="nav-num">01.</span> Forums</a></li>
+          <li><a href="#planejamento" class="nav-link"><span class="nav-num">02.</span> Planning</a></li>
+          <li><a href="#gargalos" class="nav-link"><span class="nav-num">03.</span> Bottlenecks</a></li>
+          <li><a href="#componentes" class="nav-link"><span class="nav-num">04.</span> Components</a></li>
+          <li><a href="#conexoes" class="nav-link"><span class="nav-num">05.</span> Connections</a></li>
+          <li><a href="#sistema" class="nav-link"><span class="nav-num">06.</span> System</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO / TOP ===== -->
+  <div id="top" class="hero">
+    <div class="hero-inner">
+      <p class="hero-label">// reference document</p>
+      <h1 class="hero-title">
+        The <s>Complete</s><br />
+        <span class="hero-accent">PC Building Guide</span>
+      </h1>
+      <p class="hero-sub">Planning, components, installation and communication — everything you need to know before building your machine.</p>
+      <div class="hero-index">
+        <span class="index-label">CONTENTS</span>
+        <ol class="index-list">
+          <li><a href="#comunicacao">Effective Communication in Forums</a></li>
+          <li><a href="#planejamento">Planning and Buying</a></li>
+          <li><a href="#gargalos">Understanding Bottlenecks and Dynamic Systems</a></li>
+          <li><a href="#componentes">Choosing Components</a></li>
+          <li><a href="#conexoes">Connections and Installation</a></li>
+          <li><a href="#sistema">Operating System and Drivers</a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="hero-decoration" aria-hidden="true">
+      <div class="deco-grid"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ===== SECTION 1: FORUM COMMUNICATION ===== -->
+    <section id="comunicacao" class="doc-section doc-section--alt">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="comunicacao-titulo">Effective Communication in Forums</h2>
+        </header>
+
+        <!-- Subsection: Asking better questions -->
+        <article class="doc-article">
+          <h3 id="nao-peca-para-perguntar">Don't Ask to Ask, Just Ask</h3>
+          <p>In chat rooms (such as forums or programming channels), many people start with something like:</p>
+          <blockquote>"Does anyone here know Java?"</blockquote>
+
+          <h4 id="pergunta-ruim">Why is this kind of question bad?</h4>
+          <ul>
+            <li>It asks for more than it seems to: you are asking someone to take on responsibility and make themselves available to solve a problem, even though that problem may not be well defined.</li>
+            <li>It can make people who do know the answer stay quiet, out of insecurity or because they feel put on the spot.</li>
+            <li>At worst, it looks lazy: it's like saying "I can't be bothered to describe the problem properly, just tell me if someone can help me".</li>
+          </ul>
+
+          <h4 id="solucao-forum">Solution</h4>
+          <p>Don't ask permission to ask your question, just ask it directly and clearly. Describe the problem objectively. This increases the chances that someone who is genuinely interested will take the time to help.</p>
+
+          <div class="example-compare">
+            <div class="example-bad">
+              <span class="example-label">❌ Avoid</span>
+              <p>"Anyone here who knows Java?"</p>
+            </div>
+            <div class="example-good">
+              <span class="example-label">✅ Prefer</span>
+              <p>"How do I [describe the specific problem] in Java? Here are the details and what I've already tried: [other relevant information]."</p>
+            </div>
+          </div>
+
+          <p><strong>Source:</strong> <a href="https://dontasktoask.com/" target="_blank" rel="noopener noreferrer">Don't ask to ask, just ask</a></p>
+        </article>
+
+        <!-- Subsection: Technical support -->
+        <article class="doc-article">
+          <h3 id="suporte-tecnico">How to get better technical support?</h3>
+          <p>When asking for help, it's crucial to give details about your problem. Include all of this information in a <strong>SINGLE</strong> message. People who are helping are more likely to respond when they have details to look at.</p>
+          <p>Examples of details include:</p>
+          <ul>
+            <li>The specific item you're having trouble with and everything you've already tried to fix it.</li>
+            <li>If it's a PC, list all the components and the operating system (with its version).</li>
+            <li>How long the problem has been happening or how many times it has occurred.</li>
+            <li>If there are error codes or messages, list them all.</li>
+            <li>If it's a network or internet problem, list the equipment you're using.</li>
+            <li>If it's a Blue Screen of Death (BSOD) or a Windows crash, list all the error codes, any overclock, XMP/DOCP settings and any recent changes to the system.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: PLANNING AND BUYING ===== -->
+    <section id="planejamento" class="doc-section">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="planejamento-titulo">Planning and Buying</h2>
+        </header>
+
+        <!-- Subsection: Information for recommendations -->
+        <article class="doc-article">
+          <h3 id="info-configuracao">What information should I provide to get build recommendations?</h3>
+          <p>To get personalised, useful recommendations, it's important to include the following details in your request:</p>
+          <ul>
+            <li><strong>Planned purchase date</strong> — When you plan to buy the system.</li>
+            <li><strong>Budget</strong> — The amount available, including the currency and country (especially if you're considering buying from abroad).</li>
+            <li><strong>Purpose of the system</strong> — Its main use, such as gaming, video editing, 3D modelling, etc.</li>
+            <li><strong>Technical requirements</strong> — Specific details, such as the games or software you plan to use and the level of performance you want (e.g. graphics settings and average FPS).</li>
+            <li><strong>Peripherals and connectivity</strong> — If you need monitors, a keyboard, a mouse, or Wi-Fi/Bluetooth, include that too, along with the resolution and refresh rate you want.</li>
+            <li><strong>Style and aesthetic preferences</strong> — If you have visual preferences, such as RGB lighting, specific colours (black, white, etc.) or a particular theme, mention them as well.</li>
+          </ul>
+          <p>This information will help put together a build that better fits your needs and expectations.</p>
+        </article>
+
+        <!-- Subsection: Why not plan ahead -->
+        <article class="doc-article">
+          <h3 id="nao-planejar-lista">Why isn't it recommended to plan a parts list far in advance?</h3>
+          <p>There are six main reasons to avoid it:</p>
+          <ol>
+            <li><strong>Price changes</strong> — Prices change constantly.</li>
+            <li><strong>Competitors' price drops</strong> — Cheaper or better alternatives may appear, making your list less efficient.</li>
+            <li><strong>Unstable availability</strong> — Products may go out of stock or be discontinued.</li>
+            <li><strong>New product launches</strong> — More advanced options may become available.</li>
+            <li><strong>Confirmation bias and the sunk cost fallacy</strong> — You may cling to your first list even when better choices exist.</li>
+            <li><strong>Unnecessary effort</strong> — After many changes, you'll probably end up with the same final list anyway, so save yourself the effort.</li>
+          </ol>
+        </article>
+
+        <!-- Subsection: Why not buy over time -->
+        <article class="doc-article">
+          <h3 id="nao-comprar-ao-longo">Why not buy parts over time?</h3>
+          <p>There are five reasons to avoid this approach:</p>
+          <ol>
+            <li><strong>Outdated list</strong> — With stock and prices changing, you'll have to keep revising the list.</li>
+            <li><strong>Obsolescence</strong> — By the time you finish buying, the first parts you bought may already be outdated.</li>
+            <li><strong>Return problems</strong> — Return windows and RMA periods may not overlap, making it harder to exchange faulty parts.</li>
+            <li><strong>No real benefit</strong> — A PC only works once all the required parts are there. Buying a little at a time brings no practical advantage.</li>
+            <li><strong>Better value</strong> — Building and buying the list all at once at the end of your research period gives you a more efficient build.</li>
+          </ol>
+        </article>
+
+        <!-- Subsection: Separate components vs. prebuilt -->
+        <article class="doc-article">
+          <h3 id="componentes-vs-premontado">Why choosing components separately beats buying a prebuilt PC</h3>
+          <p>Choosing computer components separately and comparing them across several stores offers significant advantages over buying a prebuilt computer or getting every component from a single store.</p>
+
+          <div class="callout-grid">
+
+            <div class="callout-card">
+              <h4 id="vantagem-economica">Cost savings and value for money</h4>
+              <p>When you buy components separately from different stores, you can take advantage of the best deal available for each part. Stores often compete with promotions on specific components, which can add up to substantial savings on the total cost. A processor may be on sale at one store while graphics cards are cheaper at another.</p>
+              <p>Prebuilt computers, on the other hand, include an extra profit margin for the assembly service, and often use lower-quality components in less visible areas (such as power supplies) to increase margins.</p>
+            </div>
+
+            <div class="callout-card">
+              <h4 id="personalizacao">Tailored precisely to your needs</h4>
+              <p>Every user has unique requirements for their computer. By choosing components separately, you can:</p>
+              <ol>
+                <li>Spend more on the components that matter most for your specific use (for example, investing more in the graphics card for gaming, or in the processor for editing work).</li>
+                <li>Avoid paying for oversized components you'll never fully use.</li>
+                <li>Balance performance and cost according to your exact budget.</li>
+              </ol>
+              <p>Prebuilt computers follow standard configurations that rarely fit individual needs perfectly.</p>
+            </div>
+
+            <div class="callout-card">
+              <h4 id="qualidade-confiabilidade">Better quality and reliability</h4>
+              <p>When you select each component individually, you can:</p>
+              <ol>
+                <li>Research detailed reviews of each part.</li>
+                <li>Choose components from reliable manufacturers in each category.</li>
+                <li>Avoid weak spots common in prebuilt PCs (such as low-quality generic power supplies).</li>
+              </ol>
+              <p>Prebuilt PC manufacturers often cut costs by using lower-quality components in less visible parts of the system, compromising the longevity and stability of the whole machine.</p>
+            </div>
+
+            <div class="callout-card">
+              <h4 id="flexibilidade-atualizacoes">Flexibility for future upgrades</h4>
+              <p>When you build your own computer:</p>
+              <ol>
+                <li>You know every installed component intimately.</li>
+                <li>You can plan clear upgrade paths (such as choosing a motherboard that supports newer processors).</li>
+                <li>It's easier to identify and replace only the component that needs upgrading.</li>
+              </ol>
+              <p>Prebuilt computers often use proprietary components or configurations that make partial upgrades difficult.</p>
+            </div>
+
+            <div class="callout-card callout-card--wide">
+              <h4 id="conhecimento-adquirido">Knowledge gained</h4>
+              <p>Researching and choosing components separately gives you:</p>
+              <ol>
+                <li>Knowledge about computer technology.</li>
+                <li>An understanding of how your system works inside.</li>
+                <li>The ability to troubleshoot future problems more easily.</li>
+                <li>More independence for maintenance and upgrades.</li>
+              </ol>
+              <p>This knowledge has value beyond the immediate savings, helping you make better technology decisions in the future.</p>
+            </div>
+
+          </div>
+
+          <div class="conclusion-block">
+            <p><strong>Conclusion:</strong> Although buying a prebuilt computer offers immediate convenience, selecting components separately from different stores provides savings, customisation, better quality and valuable knowledge. For anyone looking for the best value and performance tuned to their specific needs, this approach is clearly better, despite requiring more research and planning up front.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3: BOTTLENECKS ===== -->
+    <section id="gargalos" class="doc-section doc-section--alt">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="gargalos-titulo">Understanding Bottlenecks</h2>
+        </header>
+
+        <article class="doc-article">
+          <div class="gargalo-grid">
+
+            <div class="gargalo-item">
+              <h3 id="sistemas-dinamicos">Dynamic systems</h3>
+              <p>A computer is a parallel, interdependent system. The workload changes constantly. In games, for example, sometimes the CPU is under more load, sometimes the GPU.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h3 id="medicoes-falhas">Simplified measurements are flawed</h3>
+              <p>Saying that "the CPU bottlenecks the GPU by 15%" ignores the variable, multidimensional nature of the system.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h3 id="dependencia-contexto">Depends on context and architecture</h3>
+              <p>Every game and hardware architecture uses resources differently. Different graphics settings, resolutions and more all influence where the bottleneck will be. Modern CPUs and GPUs have multiple units and variable behaviour, which makes the "bottleneck" something fluid.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h3 id="baixa-previsibilidade">Low predictability</h3>
+              <p>Even precise measurements lose their validity with updates, new games and technological change.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h3 id="visao-pragmatica">A pragmatic view</h3>
+              <p>A more powerful component is rarely a waste — it improves overall efficiency, gives headroom for the future and increases stability.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h3 id="engenharia-sistemas">Systems engineering</h3>
+              <p>Systems are designed with headroom and synergy, not for full utilisation all the time. Idle capacity is an operational reserve, not waste.</p>
+            </div>
+
+          </div>
+
+          <div class="conclusion-block">
+            <p><strong>Conclusion:</strong> The traditional idea of a bottleneck is an oversimplification. The goal should be balance and flexibility between components, rather than being guided by linear "limitation" metrics. For example, check the maximum FPS the CPU can deliver in a given game and see whether that's enough for your use, then look at how much FPS your GPU produces. Even if the CPU limits things a little (leaving the GPU partly idle), go back to the "Systems engineering" point to understand why this isn't necessarily bad for your experience. And keep in mind that this measurement is limited and specific to your case.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4: COMPONENTS ===== -->
+    <section id="componentes" class="doc-section">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="componentes-titulo">Choosing Components</h2>
+        </header>
+
+        <!-- Subsection: Why not buy by brand alone -->
+        <article class="doc-article">
+          <h3 id="nao-comprar-pela-marca">Why not buy based on brand alone?</h3>
+          <p>We shouldn't buy based only on the brand, because it can lead to less rational, more emotional decisions. Here are the main reasons:</p>
+          <ol>
+            <li><strong>Disproportionate price</strong> — Strong brands often charge more not only for quality, but for <em>status</em>. You may pay far more than the real value of the product's manufacturing and performance.</li>
+            <li><strong>Inconsistent quality</strong> — A brand may have excellent products in one line but average or poor ones in another. Trusting the name blindly ignores those differences.</li>
+            <li><strong>Changes over time</strong> — Companies change suppliers, management and strategy. A great product in the past may be worse today, even with the same logo.</li>
+            <li><strong>Equal or better competitors</strong> — Lesser-known brands sometimes offer the same or better quality for less, but get overlooked because of the bigger name.</li>
+            <li><strong>Marketing doesn't guarantee performance</strong> — Good advertising and reputation are no substitute for tests, technical specifications and real user feedback.</li>
+          </ol>
+          <div class="conclusion-block">
+            <p>Ultimately, the ideal is to <strong>compare specifications, value for money, reviews and your personal needs</strong>, and only then consider the brand as <em>one</em> of the factors — not the only one.</p>
+          </div>
+        </article>
+
+        <!-- Subsection: Power supplies -->
+        <article class="doc-article">
+          <h3 id="fontes-alimentacao">Power Supplies</h3>
+          <p>For power supplies, the essentials are:</p>
+          <ul>
+            <li><strong>Build quality</strong></li>
+            <li><strong>Ripple</strong> — Suppression of electrical noise.</li>
+            <li><strong>Protections</strong> — OCP, OTP, UVP, OVP, among others.</li>
+            <li><strong>Tests validating the protections</strong>, the efficiency, and whether it delivers the promised wattage.</li>
+            <li><strong>Brand support</strong> — Warranty: length and red tape.</li>
+          </ul>
+          <p>More important information:</p>
+          <ul class="link-list">
+            <li><a href="https://www.clubedohardware.com.br/artigos/energia/tudo-o-que-você-precisa-saber-sobre-fontes-de-alimentação-r34441/" target="_blank" rel="noopener noreferrer">Everything you need to know about power supplies (in Portuguese)</a></li>
+            <li><a href="https://www.tomshardware.com/reviews/power-supplies-101,4193.html" target="_blank" rel="noopener noreferrer">PSUs 101: A Detailed Look Into Power Supplies</a></li>
+          </ul>
+        </article>
+
+        <!-- Subsection: Motherboards -->
+        <article class="doc-article">
+          <h3 id="placas-mae">Motherboards</h3>
+
+          <h4 id="vrm">What is a motherboard's VRM?</h4>
+          <p>A motherboard's Voltage Regulator Module (VRM) is essential for managing power delivery. It takes the higher voltage from the power supply (PSU), usually 12 volts, and converts it to the lower, stable voltage the CPU needs, often around 1.2 volts or less. This ensures the CPU and other components receive clean, reliable power, which is vital for system stability and longevity, especially in demanding workloads or when overclocking.</p>
+          <p>VRMs are made up of several components, including MOSFETs (switches that control the current), chokes (for voltage conversion), capacitors (to smooth the power) and a PWM controller (which manages the power pulses). Together they help prevent voltage fluctuations that could damage the system.</p>
+          <p>An interesting detail is that motherboards often advertise their VRM phases, such as "16+4", where the first number is the power phases for the CPU and the second covers other components such as the RAM. More phases can mean better power distribution, which is particularly useful for enthusiasts who push their systems to the limit.</p>
+          <p>For more details, see explanations of <a href="https://www.velocitymicro.com/blog/what-are-motherboard-vrms/" target="_blank" rel="noopener noreferrer">VRM basics</a> or <a href="https://blog.logicalincrements.com/2019/02/what-are-how-many-motherboard-vrms-power-phases/" target="_blank" rel="noopener noreferrer">phase counts</a>.</p>
+
+          <h4 id="form-factors">Motherboard Form Factors</h4>
+          <p>Mini-ITX, mATX, ATX and E-ATX are just form factors, that is, design standards that differ mainly in their dimensions. Those dimensions allow for a certain number of features a motherboard can offer, such as expansion slots, connectors and space for components. However, the features actually available can vary from model to model, even within the same form factor.</p>
+          <p>In short, form factors define the dimensions, and therefore the expansion capabilities, of motherboards, but it's crucial to check each model's specifications to make sure it meets your specific needs.</p>
+        </article>
+
+        <!-- Subsection: Monitors -->
+        <article class="doc-article">
+          <h3 id="monitores">Monitors</h3>
+          <ul class="link-list">
+            <li><a href="https://www.techspot.com/article/2929-display-tech-lcd-oled/" target="_blank" rel="noopener noreferrer">Display Tech Comparison: IPS vs. VA vs. TN vs. QD-OLED vs. WOLED</a></li>
+            <li><a href="https://www.techspot.com/article/2631-hdr-explained/" target="_blank" rel="noopener noreferrer">What is HDR?</a></li>
+            <li><a href="https://www.techspot.com/article/2769-why-refresh-rates-matter/" target="_blank" rel="noopener noreferrer">Why Refresh Rates Matter: From 30Hz to 540Hz</a></li>
+            <li><a href="https://www.techspot.com/article/2780-freesync-vs-gsync/" target="_blank" rel="noopener noreferrer">Nvidia G-Sync vs. AMD FreeSync in 2024</a></li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5: CONNECTIONS AND INSTALLATION ===== -->
+    <section id="conexoes" class="doc-section doc-section--alt">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="conexoes-titulo">Connections and Installation</h2>
+        </header>
+
+        <!-- Subsection: Fan airflow direction -->
+        <article class="doc-article">
+          <h3 id="fluxo-ar">Fan Airflow Direction</h3>
+          <img src="../img/Air_flow_direction.png" alt="Air flow direction guide">
+          <p><strong>Important:</strong> The airflow and rotation direction is shown by the arrows on the fan frame. Usually:</p>
+          <ul>
+            <li><strong>Front:</strong> Air coming in (intake).</li>
+            <li><strong>Rear:</strong> Air going out (exhaust).</li>
+          </ul>
+        </article>
+
+        <!-- Subsection: Case pressure -->
+        <article class="doc-article">
+          <h3 id="pressao-gabinete">Case Pressure</h3>
+          <p>What determines the internal pressure of a case isn't just the number of fans, but the <strong>total volume of air (CFM)</strong> they move.</p>
+
+          <div class="pressure-grid">
+            <div class="pressure-card pressure-card--positive">
+              <div class="pressure-card__label">01</div>
+              <h4 id="pressao-positiva">Positive Pressure</h4>
+              <p><strong>Definition:</strong> Happens when more air comes in than goes out (Intake &gt; Exhaust).</p>
+              <p><strong>How it works:</strong> The excess air inside the case is forced out through every gap and unfilled opening.</p>
+              <p><strong>Advantage (dust):</strong> It's the best setup for keeping the PC clean, <strong>as long as the intake fans have dust filters</strong>. Since air is always "leaking" out through the gaps, dust can't get in through them.</p>
+              <p><strong>Disadvantage:</strong> It can be slightly less efficient at moving heat if the case is poorly designed, since hot air can get trapped in "pockets" (dead zones) before being pushed out.</p>
+            </div>
+
+            <div class="pressure-card pressure-card--negative">
+              <div class="pressure-card__label">02</div>
+              <h4 id="pressao-negativa">Negative Pressure</h4>
+              <p><strong>Definition:</strong> Happens when more air goes out than comes in (Exhaust &gt; Intake).</p>
+              <p><strong>How it works:</strong> A partial vacuum forms inside the case. To balance the pressure, outside air is pulled in through any available opening (PCI slots, panel gaps, etc.).</p>
+              <p><strong>Advantage (thermals):</strong> It tends to be very efficient at quickly removing the hot air produced by power-hungry components (such as GPUs), avoiding an internal greenhouse effect.</p>
+              <p><strong>Disadvantage:</strong> It collects much more dust. Since air comes in through the case's gaps, it bypasses the front fans' dust filters.</p>
+            </div>
+
+            <div class="pressure-card pressure-card--neutral">
+              <div class="pressure-card__label">03</div>
+              <h4 id="pressao-neutra">Neutral Pressure</h4>
+              <p><strong>Definition:</strong> Happens when the intake airflow is exactly equal to the exhaust airflow.</p>
+              <p><strong>How it works:</strong> Air passes through the case in a continuous flow without resistance.</p>
+              <p><strong>Reality:</strong> It's the theoretical ideal, but very hard to achieve and maintain in practice, since changes in fan speed (RPM) and the physical resistance of components (cables, heatsinks) constantly alter the airflow.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Subsection: Front panel -->
+        <article class="doc-article">
+          <h3 id="painel-frontal">Front Panel Header Connectors</h3>
+          <img src="../img/Front_panel_guide.png" alt="illustrative guide for the front panel cables">
+          <p>When connecting the case's front panel to the motherboard, you'll find the following connectors on the JFP1 header:</p>
+          <ul>
+            <li><strong>Power LED</strong> — Power indicator light.</li>
+            <li><strong>Power Switch</strong> — Power button.</li>
+            <li><strong>HDD LED</strong> — Disk activity light.</li>
+            <li><strong>Reset Switch</strong> — Reset button.</li>
+          </ul>
+          <p class="callout-warning">⚠ <strong>Mind the polarity:</strong> LEDs have polarity (+ and −) and must be connected correctly. Check your motherboard manual for the exact pinout diagram.</p>
+          <p><strong>Video tutorial:</strong> <a href="http://youtu.be/DPELIdVNZUI" target="_blank" rel="noopener noreferrer">MSI® HOW-TO install front panel connectors (JFP1)</a></p>
+        </article>
+
+        <!-- Subsection: RGB and aRGB -->
+        <article class="doc-article">
+          <h3 id="rgb-argb">RGB and aRGB Connectors</h3>
+          <img src="../img/Fan_and_aRGB_headers.png" alt="illustrative guide for aRGB and fan headers">
+          <p class="callout-warning">⚠ <strong>IMPORTANT:</strong> Don't use cables with a VDG termination!</p>
+          <ul>
+            <li><strong>4-pin RGB connectors DO NOT work</strong> when connected to a 3-pin aRGB header.</li>
+            <li><strong>3-pin fan connectors CAN be connected</strong> to a 4-pin header.</li>
+          </ul>
+          <p>Always check compatibility between the fan/LED strip connector and the motherboard header before connecting.</p>
+        </article>
+
+        <!-- Subsection: PSU connectors -->
+        <article class="doc-article">
+          <h3 id="conectores-fonte">Power Supply Connectors</h3>
+          <p>The power supply has several connectors:</p>
+          <ul>
+            <li><strong>ATX 24-PIN:</strong> Main motherboard connector.</li>
+            <li><strong>SATA/PATA connectors:</strong> For fan hubs, molex fans, SSDs/HDDs.</li>
+            <li>
+              <strong>PCIe/CPU connectors:</strong>
+              <ul>
+                <li>GPU: "6+2" connector</li>
+                <li>CPU: "4+4" connector</li>
+              </ul>
+            </li>
+            <li><strong>Molex cable</strong> — For cheap coolers.</li>
+          </ul>
+          <p class="callout-warning">⚠ <strong>Attention:</strong> Check that your power supply has the connectors needed for all your components.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 6: OPERATING SYSTEM ===== -->
+    <section id="sistema" class="doc-section">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="sistema-titulo">Operating System, Drivers and BIOS</h2>
+        </header>
+
+        <!-- Subsection: How to install Windows -->
+        <article class="doc-article">
+          <h3 id="instalar-windows">How to install or reinstall Windows</h3>
+          <p>Reinstalling Windows can quickly fix many problems, such as malware, driver issues, etc.</p>
+          <h4 id="prerequisitos-windows">You will need:</h4>
+          <ul>
+            <li>A USB drive with at least 8 GB of capacity.</li>
+            <li>A working computer.</li>
+          </ul>
+          <h4 id="passos-windows">Steps:</h4>
+          <ol>
+            <li>
+              Download the media creation tool:
+              <ul>
+                <li><a href="https://www.microsoft.com/en-us/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a></li>
+                <li><a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a></li>
+              </ul>
+            </li>
+            <li>The instructions for creating bootable installation media are in the tab that starts with "Using the tool to create installation media..."</li>
+            <li>Alternatively, see: <a href="https://www.msi.com/support/technical_details/MB_OS_Installation" target="_blank" rel="noopener noreferrer">How to install Windows 10? – MSI Support</a></li>
+          </ol>
+        </article>
+
+        <!-- Subsection: DDU -->
+        <article class="doc-article">
+          <h3 id="ddu">Display Driver Uninstaller (DDU)</h3>
+          <p>DDU lets you completely uninstall GPU and audio drivers, going beyond what the official tools can do. This helps a lot when troubleshooting.</p>
+          <h4 id="como-usar-ddu">How to use it:</h4>
+          <ol>
+            <li>Download DDU from <a href="https://www.guru3d.com/download/display-driver-uninstaller-download/" target="_blank" rel="noopener noreferrer">Guru3D</a>. Scroll to the bottom of the page and pick a download mirror near you. <strong>Don't run DDU yet.</strong></li>
+            <li>Download the latest driver for your GPU from the Nvidia, AMD or Intel website.</li>
+            <li>
+              Start Windows in <strong>Safe Mode</strong>:
+              <ul>
+                <li>Open the Start menu and click the Power option.</li>
+                <li>Click Restart while holding the Shift key (and keep holding it).</li>
+                <li>You should reach a blue screen with several options.</li>
+              </ul>
+            </li>
+            <li>Click: <strong>Troubleshoot &gt; Advanced options &gt; Startup Settings &gt; Restart.</strong> Press <strong>4</strong> to start in Safe Mode.</li>
+            <li><strong>It's recommended to disconnect the PC from the internet.</strong> When you finish with DDU and restart, Windows Update will look for a new display driver, which can cause conflicts. Unplugging the network cable or disconnecting from Wi-Fi solves this. Just reconnect after installing the driver.</li>
+            <li>While in Safe Mode, run DDU and click <strong>Clean and restart</strong>.</li>
+            <li>Install the driver you downloaded earlier.</li>
+          </ol>
+        </article>
+
+        <!-- Subsection: BIOS -->
+        <article class="doc-article">
+          <h3 id="atualizar-bios">Do I need to update the BIOS?</h3>
+          <p>Updating the BIOS of a new motherboard isn't required in every case. Generally, if the system is working correctly and recognises all the hardware, there's no immediate need to update. However, there are situations where a BIOS update is recommended or necessary:</p>
+          <ul>
+            <li><strong>Compatibility with new processors and memory:</strong> If you bought a processor or memory module released after your motherboard was manufactured, you may need to update the BIOS to ensure compatibility.</li>
+            <li><strong>Bug fixes or performance improvements:</strong> Manufacturers often release BIOS updates to fix known problems or improve system performance and stability.</li>
+          </ul>
+          <p>In addition, manufacturers often ship new batches of motherboards with an updated BIOS from the factory. This means that even if your processor was released after the motherboard model, the BIOS may already be updated depending on the batch you got. So a manual update won't always be necessary, especially if the motherboard comes from a more recent shipment.</p>
+          <p>It's important to stress that a BIOS update must be done carefully. A failed update can brick the motherboard. So it's recommended to:</p>
+          <ol>
+            <li><strong>Check the current BIOS version:</strong> Compare it with the versions available on the manufacturer's website to decide whether an update is needed.</li>
+            <li><strong>Read the release notes:</strong> They describe the changes and fixes included in each BIOS version.</li>
+            <li><strong>Follow the manufacturer's instructions:</strong> Each motherboard may have its own update procedure.</li>
+          </ol>
+          <p>If you decide to update, make sure the process isn't interrupted, as that can permanently damage the motherboard. Some modern motherboards have features such as "USB BIOS Flashback", which let you update the BIOS without a processor installed — useful in cases of initial incompatibility.</p>
+          <div class="conclusion-block">
+            <p><strong>Summary:</strong> You don't have to update the BIOS when you get a new motherboard unless there's a specific need, such as compatibility with new components or fixing known problems. And remember: newer batches may already ship with an updated BIOS, removing the need for a manual update.</p>
+          </div>
+        </article>
+
+        <!-- Subsection: Windows integrity checks -->
+        <article class="doc-article">
+          <h3 id="verificacoes-integridade">Windows Integrity Checks</h3>
+          <p>Windows has two main integrity checks to make sure the files for Windows itself are in a stable state. On top of those, <code>chkdsk</code> checks the disk itself.</p>
+
+          <h4 id="sfc-scannow"><code>sfc /scannow</code></h4>
+          <p>Runs a System File Check to see if the Windows files, including DLLs, have any issues. If it finds any problems, it will attempt to fix them, but may not always succeed.</p>
+
+          <h4 id="dism"><code>DISM /Online /Cleanup-Image /ScanHealth</code> and <code>DISM /Online /Cleanup-Image /RestoreHealth</code></h4>
+          <p>The DISM commands are another health check for Windows, acting as a second opinion to find further problems. <code>/ScanHealth</code> scans the Windows system image for corruption, and <code>/RestoreHealth</code> tries to repair it using files downloaded from Windows Update.</p>
+
+          <h4 id="chkdsk"><code>chkdsk C: /f /r</code></h4>
+          <p>The chkdsk command checks the selected disk, in this case <code>C:</code>. <code>/f</code> attempts to fix the errors it finds, and <code>/r</code> locates bad sectors and tries to recover readable information. Because <code>C:</code> is in use, Windows will schedule the check for the next restart.</p>
+
+          <p class="callout-warning">⚠ <strong>Important:</strong> All three scans need to be run from either an admin Command Prompt or the recovery environment's Command Prompt.</p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">// This guide is reference material for building and maintaining PCs. Always check the specific manuals for your components and keep up to date with the community's best practices.</p>
+      <p class="footer-copy">
+        <span class="logo-bracket">[</span>PC<span class="logo-accent">_</span>GUIDE<span class="logo-bracket">]</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
