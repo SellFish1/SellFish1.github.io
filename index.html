@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="alternate" hreflang="pt-BR" href="https://sellfish1.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://sellfish1.github.io/en/" />
   <!--
     Anti-FOUC: set data-theme on <html> before first paint so the browser
     never renders the wrong colour scheme. Runs synchronously in <head>.
@@ -41,6 +43,9 @@
 
       <!-- Right-side controls: theme toggle + hamburger (mobile) -->
       <div class="header-actions">
+
+        <!-- Language switch: links to the English version, keeping the current #section -->
+        <a class="lang-toggle" href="en/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
           <!-- Moon — visible in light mode (click to go dark) -->
@@ -422,7 +427,7 @@
         <!-- Subsection: Direção do Fluxo de Ar -->
         <article class="doc-article">
           <h3 id="fluxo-ar">Direção do Fluxo de Ar das Ventoinhas</h3>
-          <img src="img\Air_flow_direction.png" alt="Air flow direction guide">
+          <img src="img/Air_flow_direction.png" alt="Air flow direction guide">
           <p><strong>Importante:</strong> A direção do fluxo de ar e rotação é indicada pelas setas na moldura do cooler. Geralmente:</p>
           <ul>
             <li><strong>Frente (Front):</strong> Ar entrando (intake).</li>
@@ -586,6 +591,23 @@
           <div class="conclusion-block">
             <p><strong>Resumo:</strong> Não é obrigatório atualizar a BIOS ao receber uma nova placa-mãe, a menos que haja uma necessidade específica, como compatibilidade com novos componentes ou correção de problemas conhecidos. E lembre-se: a BIOS já pode vir atualizada de fábrica em lotes mais novos, eliminando a necessidade de atualização manual.</p>
           </div>
+        </article>
+
+        <!-- Subsection: Verificações de integridade do Windows -->
+        <article class="doc-article">
+          <h3 id="verificacoes-integridade">Verificações de Integridade do Windows</h3>
+          <p>O Windows possui duas verificações de integridade principais para garantir que os arquivos do próprio sistema estejam em um estado estável. Além delas, o <code>chkdsk</code> verifica o disco em si.</p>
+
+          <h4 id="sfc-scannow"><code>sfc /scannow</code></h4>
+          <p>Executa o Verificador de Arquivos do Sistema (System File Checker) para procurar problemas nos arquivos do Windows, incluindo DLLs. Se encontrar algum problema, tentará corrigi-lo, mas nem sempre terá sucesso.</p>
+
+          <h4 id="dism"><code>DISM /Online /Cleanup-Image /ScanHealth</code> e <code>DISM /Online /Cleanup-Image /RestoreHealth</code></h4>
+          <p>Os comandos DISM são outra verificação de saúde do Windows e funcionam como uma "segunda opinião" para encontrar outros problemas. O <code>/ScanHealth</code> analisa a imagem do sistema em busca de corrupção, e o <code>/RestoreHealth</code> tenta repará-la usando arquivos baixados do Windows Update.</p>
+
+          <h4 id="chkdsk"><code>chkdsk C: /f /r</code></h4>
+          <p>O comando chkdsk faz uma verificação do disco selecionado, neste caso o <code>C:</code>. O parâmetro <code>/f</code> tenta corrigir os erros encontrados, e o <code>/r</code> localiza setores defeituosos e tenta recuperar as informações legíveis. Como o <code>C:</code> está em uso, o Windows vai agendar a verificação para a próxima reinicialização.</p>
+
+          <p class="callout-warning">⚠ <strong>Importante:</strong> As três verificações precisam ser executadas a partir de um Prompt de Comando como administrador ou do Prompt de Comando do ambiente de recuperação.</p>
         </article>
 
       </div>

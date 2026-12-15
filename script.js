@@ -12,6 +12,36 @@
   'use strict';
 
   /* -------------------------------------------------------
+     0. UI STRINGS — picked from <html lang>, so the same
+        script serves both the PT-BR and EN pages.
+     ------------------------------------------------------- */
+  var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var T = isEnglish ? {
+    copyLinkLabel: 'Copy link to this section',
+    copyLink:      'Copy link',
+    copied:        'Copied!',
+    copyError:     'Copy failed',
+    toDark:        'Switch to dark mode',
+    toLight:       'Switch to light mode'
+  } : {
+    copyLinkLabel: 'Copiar link desta seção',
+    copyLink:      'Copiar link',
+    copied:        'Copiado!',
+    copyError:     'Erro ao copiar',
+    toDark:        'Mudar para o modo escuro',
+    toLight:       'Mudar para o modo claro'
+  };
+
+  /* Language switch: carry the current #section over to the other language
+     (both pages use the same heading ids). */
+  var langToggle = document.querySelector('.lang-toggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', function () {
+      langToggle.href = langToggle.getAttribute('href').split('#')[0] + window.location.hash;
+    });
+  }
+
+  /* -------------------------------------------------------
      1. HAMBURGER MENU TOGGLE
      ------------------------------------------------------- */
   const toggle  = document.getElementById('navToggle');
@@ -166,8 +196,8 @@
     btn.className   = 'anchor-btn';
     btn.type        = 'button';
     btn.textContent = '#';
-    btn.setAttribute('aria-label', 'Copiar link desta seção');
-    btn.setAttribute('data-tip',   'Copiar link');
+    btn.setAttribute('aria-label', T.copyLinkLabel);
+    btn.setAttribute('data-tip',   T.copyLink);
 
     btn.addEventListener('click', function (e) {
       // Stop the click bubbling to any parent scroll/toggle handlers
@@ -176,10 +206,10 @@
       var url = window.location.href.split('#')[0] + '#' + heading.id;
 
       function onSuccess() {
-        btn.setAttribute('data-tip', 'Copiado!');
+        btn.setAttribute('data-tip', T.copied);
         btn.classList.add('copied');
         setTimeout(function () {
-          btn.setAttribute('data-tip', 'Copiar link');
+          btn.setAttribute('data-tip', T.copyLink);
           btn.classList.remove('copied');
         }, 2000);
       }
@@ -216,9 +246,9 @@
           document.body.removeChild(ta);
           onSuccess();
         } catch (err) {
-          btn.setAttribute('data-tip', 'Erro ao copiar');
+          btn.setAttribute('data-tip', T.copyError);
           setTimeout(function () {
-            btn.setAttribute('data-tip', 'Copiar link');
+            btn.setAttribute('data-tip', T.copyLink);
           }, 2000);
         }
       }
@@ -243,7 +273,7 @@
     if (themeBtn) {
       themeBtn.setAttribute(
         'aria-label',
-        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+        theme === 'dark' ? T.toLight : T.toDark
       );
     }
   }
