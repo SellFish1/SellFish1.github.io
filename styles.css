@@ -41,7 +41,8 @@
   --border:      #e0e0dc;
   --border-dark: #c8c8c0;
   --nav-h:       60px;
-  --max-w:       860px;
+  --max-w:       860px;   /* reading column (text) */
+  --max-w-header: none;   /* header spans the full window: logo far left, menu far right */
   --radius:      4px;
   --font:        'Roboto Mono', 'Courier New', monospace;
   --shadow-sm:   0 1px 4px rgba(0,0,0,.06);
@@ -200,15 +201,22 @@ ul ul, ol ol, ul ol, ol ul {
 }
 
 .header-inner {
+  max-width: var(--max-w-header);
+  padding: 0 32px;
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
 }
 
+/* Desktop order: logo on the left … nav, then language/theme buttons on the right.
+   (On small screens the nav becomes a drop-down, so its order doesn't matter.) */
+.main-nav      { order: 1; }
+.header-actions { order: 2; }
+
 /* Logo */
 .site-logo {
+  margin-right: auto;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -226,7 +234,7 @@ ul ul, ol ol, ul ol, ol ul {
 
 .nav-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* never wrap: below the breakpoint the ☰ menu takes over */
   gap: 2px;
   list-style: none;
   padding: 0;
@@ -235,6 +243,7 @@ ul ul, ol ol, ul ol, ol ul {
 
 .nav-link {
   display: inline-block;
+  white-space: nowrap;
   padding: 6px 10px;
   font-size: 0.7rem;
   font-weight: 500;
@@ -959,11 +968,13 @@ h4:hover .anchor-btn,
 }
 
 /* ============================================================
-   13. RESPONSIVE — ≤768px
+   13. RESPONSIVE — navigation ≤1080px
+       Below this width the six links no longer fit on one line
+       next to the logo and buttons, so they move into the ☰ menu.
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
 
-  /* Navigation: collapse to mobile drawer */
+  /* Navigation: collapse to drop-down drawer */
   .nav-toggle { display: flex; }
 
   .main-nav {
@@ -1001,6 +1012,12 @@ h4:hover .anchor-btn,
     border-bottom: 1px solid var(--border);
   }
   .nav-list li:last-child .nav-link { border-bottom: none; }
+}
+
+/* ============================================================
+   14. RESPONSIVE — layout ≤768px
+   ============================================================ */
+@media (max-width: 768px) {
 
   /* Hero */
   .hero { padding: 48px 0 40px; }

@@ -3,7 +3,7 @@
  * Purpose : Interactivity layer for the PC building guide website.
  * Features:
  *   1. Mobile hamburger menu toggle
- *   2. Active nav link highlighting via IntersectionObserver
+ *   2. Active nav link highlighting (scroll position)
  *   3. Close mobile menu on nav link click
  *   4. Page-load reveal animation (stagger sections into view)
  */
@@ -75,59 +75,56 @@
   });
 
   /* -------------------------------------------------------
-     3. ACTIVE NAV LINK — IntersectionObserver
+     3. ACTIVE NAV LINK — scroll position
         Highlights the nav item whose section is currently
         most visible in the viewport.
      ------------------------------------------------------- */
+  /* The active section is the LAST one whose top has scrolled up to the
+     "reading line" — the same offset nav links scroll to (scroll-padding-top).
+     The old "first section intersecting a band" rule picked the previous
+     section, because its last few pixels were still inside the band after a
+     nav-link jump. */
   const sections = document.querySelectorAll('section[id]');
 
-  if ('IntersectionObserver' in window && sections.length) {
-    const navHeight = parseInt(
-      getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || '60',
-      10
-    );
+  if (sections.length) {
+    let ticking = false;
 
-    // Track which sections are currently intersecting
-    const visibleSections = new Set();
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            visibleSections.add(entry.target.id);
-          } else {
-            visibleSections.delete(entry.target.id);
-          }
-        });
-        updateActiveLink();
-      },
-      {
-        // Trigger when section crosses upper quarter of viewport
-        rootMargin: '-' + (navHeight + 8) + 'px 0px -60% 0px',
-        threshold: 0
-      }
-    );
-
-    sections.forEach(function (s) { observer.observe(s); });
+    function readingLine() {
+      // Matches where anchor jumps land (html { scroll-padding-top }), plus a little slack
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84;
+      return pad + 16;
+    }
 
     function updateActiveLink() {
-      // Find first section in DOM order that is visible
+      ticking = false;
+      const line = readingLine();
       let activeId = null;
+
       sections.forEach(function (s) {
-        if (visibleSections.has(s.id) && !activeId) {
-          activeId = s.id;
-        }
+        if (s.getBoundingClientRect().top <= line) activeId = s.id;
       });
 
+      // At the very bottom the last section may never reach the line: select it anyway
+      const atBottom = window.innerHeight + window.scrollY >=
+                       document.documentElement.scrollHeight - 2;
+      if (atBottom) activeId = sections[sections.length - 1].id;
+
       navLinks.forEach(function (link) {
-        const href = link.getAttribute('href');
-        if (href === '#' + activeId) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
+        link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
       });
     }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveLink);
+      }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('hashchange', requestUpdate);
+    updateActiveLink();
   }
 
   /* -------------------------------------------------------
