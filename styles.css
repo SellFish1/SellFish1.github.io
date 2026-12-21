@@ -806,7 +806,8 @@ blockquote {
   flex-shrink: 0;
 }
 
-.theme-toggle {
+.theme-toggle,
+.width-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -821,12 +822,14 @@ blockquote {
   transition: color var(--transition), background var(--transition),
               border-color var(--transition);
 }
-.theme-toggle:hover {
+.theme-toggle:hover,
+.width-toggle:hover {
   color: var(--accent-dark);
   background: var(--accent-dim);
   border-color: var(--accent);
 }
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.width-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -968,11 +971,24 @@ h4:hover .anchor-btn,
 }
 
 /* ============================================================
+   TEXT WIDTH OPTION — [data-width] on <html>, set by .width-toggle
+       Only applies above 1080px, where even the widest step fits.
+       Narrower windows hide the button and use the standard width,
+       so a saved choice can never overflow a small screen.
+   ============================================================ */
+@media (min-width: 1081px) {
+  [data-width="wide"]  { --max-w: 960px; }
+  [data-width="wider"] { --max-w: 1060px; }
+}
+
+/* ============================================================
    13. RESPONSIVE — navigation ≤1080px
        Below this width the six links no longer fit on one line
        next to the logo and buttons, so they move into the ☰ menu.
    ============================================================ */
 @media (max-width: 1080px) {
+
+  .width-toggle { display: none; }
 
   /* Navigation: collapse to drop-down drawer */
   .nav-toggle { display: flex; }

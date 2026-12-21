@@ -30,6 +30,9 @@
                         window.matchMedia('(prefers-color-scheme: dark)').matches;
       var theme = stored ? stored : (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      // Saved text width (see .width-toggle); unknown values are ignored by the CSS
+      var width = localStorage.getItem('width');
+      if (width) document.documentElement.setAttribute('data-width', width);
     }());
   </script>
 </head>
@@ -49,6 +52,17 @@
 
         <!-- Language switch: links to the Portuguese version, keeping the current #section -->
         <a class="lang-toggle" href="../" hreflang="pt-BR" lang="pt-BR" aria-label="Ler esta página em português">PT</a>
+
+        <!-- Text width: standard, wide, extra wide (hidden when the window is too narrow) -->
+        <button class="width-toggle" id="widthToggle" type="button" aria-label="Change the text width">
+          <svg width="15" height="15" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="7 7 2 12 7 17"/>
+            <polyline points="17 7 22 12 17 17"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+        </button>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
           <!-- Moon — visible in light mode (click to go dark) -->
