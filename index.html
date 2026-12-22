@@ -406,13 +406,14 @@
           <h3 id="placas-mae">Placas-Mãe</h3>
 
           <h4 id="vrm">O que é o VRM de uma placa-mãe?</h4>
-          <p>O Módulo Regulador de Voltagem (VRM) de uma placa-mãe é essencial para gerenciar a entrega de energia. Ele pega a voltagem mais alta da fonte de alimentação (PSU), geralmente 12 volts, e a converte para a voltagem mais baixa e estável necessária pela CPU, muitas vezes em torno de 1,2 volts ou menos. Esse processo garante que a CPU e outros componentes recebam energia limpa e confiável, o que é vital para a estabilidade e durabilidade do sistema, especialmente em tarefas exigentes ou overclocking.</p>
+          <p>O Módulo Regulador de Voltagem (VRM) de uma placa-mãe é essencial para gerenciar a entrega de energia. Ele pega a voltagem mais alta da fonte de alimentação (PSU), geralmente 12 volts, e a converte para a voltagem mais baixa e estável necessária pela CPU, comumente entre 0,9 e 1,5 volts. Esse processo garante que a CPU e outros componentes recebam energia limpa e confiável, o que é vital para a estabilidade e durabilidade do sistema, especialmente em tarefas exigentes ou overclocking.</p>
           <p>Os VRMs são compostos por vários componentes, incluindo MOSFETs (chaves que controlam a corrente), bobinas (para conversão de voltagem), capacitores (para suavizar a energia) e um controlador PWM (que gerencia os pulsos de energia). Esse conjunto ajuda a evitar flutuações de voltagem que poderiam danificar o sistema.</p>
           <p>Um detalhe interessante é que as placas-mãe frequentemente anunciam as fases do VRM, como "16+4", onde o primeiro número indica as fases de energia para a CPU e o segundo abrange outros componentes como a RAM. Mais fases podem significar uma melhor distribuição de energia, o que é particularmente útil para entusiastas que levam seus sistemas ao limite.</p>
           <p>Para mais detalhes, confira explicações sobre <a href="https://www-velocitymicro-com.translate.goog/blog/what-are-motherboard-vrms/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">noções básicas de VRM</a> ou <a href="https://blog-logicalincrements-com.translate.goog/2019/02/what-are-how-many-motherboard-vrms-power-phases/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">contagem de fases</a>.</p>
 
           <h4 id="form-factors">Form Factors de Placas-Mãe</h4>
           <p>Mini-ITX, mATX, ATX e E-ATX são apenas form factors, ou seja, padrões de design que se diferenciam principalmente por suas dimensões. Essas dimensões possibilitam certas quantidades de recursos que uma placa-mãe pode oferecer, como slots de expansão, conectores e espaço para componentes. No entanto, a disponibilidade desses recursos pode variar de modelo para modelo, mesmo dentro do mesmo form factor.</p>
+          <p>O formato Micro-ATX (mATX) pode ser indicado por um "M" no nome da placa-mãe, logo após o chipset (ex.: B550M), e o Mini-ITX, por um "I" (ex.: B550I).</p>
           <p>Em resumo, os form factors definem as dimensões e, consequentemente, as capacidades de expansão das placas-mãe, mas é crucial verificar as especificações de cada modelo para garantir que atenda às necessidades específicas do usuário.</p>
         </article>
 
@@ -441,7 +442,7 @@
         <!-- Subsection: Direção do Fluxo de Ar -->
         <article class="doc-article">
           <h3 id="fluxo-ar">Direção do Fluxo de Ar das Ventoinhas</h3>
-          <img src="img/Air_flow_direction.png" alt="Air flow direction guide">
+          <img src="img/Air_flow_direction.webp" alt="Air flow direction guide">
           <p><strong>Importante:</strong> A direção do fluxo de ar e rotação é indicada pelas setas na moldura do cooler. Geralmente:</p>
           <ul>
             <li><strong>Frente (Front):</strong> Ar entrando (intake).</li>
@@ -486,7 +487,7 @@
         <!-- Subsection: Painel Frontal -->
         <article class="doc-article">
           <h3 id="painel-frontal">Conectores de Painel Frontal (Front Panel Header)</h3>
-          <img src="img/Front_panel_guide.png" alt="illustrative guide for the front panel cables">
+          <img src="img/Front_panel_guide.webp" alt="illustrative guide for the front panel cables">
           <p>Ao conectar o painel frontal do gabinete à placa-mãe, você encontrará os seguintes conectores no conector JFP1:</p>
           <ul>
             <li><strong>Power LED</strong> — LED de energia.</li>
@@ -501,7 +502,7 @@
         <!-- Subsection: RGB e aRGB -->
         <article class="doc-article">
           <h3 id="rgb-argb">Conectores RGB e aRGB</h3>
-          <img src="img/Fan_and_aRGB_headers.png" alt="illustrative guide for aRGB and fan headers">
+          <img src="img/Fan_and_aRGB_headers.webp" alt="illustrative guide for aRGB and fan headers">
           <p class="callout-warning">⚠ <strong>IMPORTANTE:</strong> Não use cabos com terminação VDG!</p>
           <ul>
             <li><strong>Conectores RGB de 4 pinos NÃO funcionam</strong> quando conectados a um header aRGB de 3 pinos.</li>
@@ -524,7 +525,7 @@
                 <li>CPU: conector "4+4"</li>
               </ul>
             </li>
-            <li><strong>Molex Cable</strong> — Para coolers baratos.</li>
+            <li><strong>Conector molex</strong> — Para coolers baratos.</li>
           </ul>
           <p class="callout-warning">⚠ <strong>Atenção:</strong> Verifique se sua fonte possui os conectores necessários para todos os seus componentes.</p>
         </article>
@@ -554,7 +555,7 @@
             <li>
               Baixe a ferramenta de criação de mídia:
               <ul>
-                <li><a href="https://www.microsoft.com/en-us/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a></li>
+                <li><a href="https://www.microsoft.com/en-us/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> (suporte encerrado em outubro de 2025; prefira o Windows 11 se o seu PC for compatível)</li>
                 <li><a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a></li>
               </ul>
             </li>
