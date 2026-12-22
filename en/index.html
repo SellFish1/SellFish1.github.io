@@ -546,25 +546,57 @@
 
         <!-- Subsection: How to install Windows -->
         <article class="doc-article">
-          <h3 id="instalar-windows">How to install or reinstall Windows</h3>
-          <p>Reinstalling Windows can quickly fix many problems, such as malware, driver issues, etc.</p>
+          <h3 id="instalar-windows">How to install or reinstall Windows with Rufus</h3>
+          <p>Reinstalling Windows can quickly fix many problems, such as malware and driver issues. This guide does a clean install of Windows 11 with Rufus, a free program that turns a USB drive into a Windows installer.</p>
+          <p class="callout-warning">⚠ <strong>Attention:</strong> Rufus erases everything on the USB drive, and a clean install erases your files, programs and settings. Back up before you start and, if you use BitLocker, save your recovery key.</p>
+
           <h4 id="prerequisitos-windows">You will need:</h4>
           <ul>
-            <li>A USB drive with at least 8 GB of capacity.</li>
-            <li>A working computer.</li>
+            <li>A USB drive of 16 GB or more. The Windows 11 image is between 7 and 8 GB and may not fit on an 8 GB drive.</li>
+            <li>A working Windows computer.</li>
+            <li><a href="https://rufus.ie/en/" target="_blank" rel="noopener noreferrer">Rufus</a>, downloaded from the official website.</li>
+            <li>The Windows 11 image (ISO), downloaded from <a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Microsoft's website</a>, in the "Download Windows 11 Disk Image (ISO) for x64 devices" section.</li>
           </ul>
-          <h4 id="passos-windows">Steps:</h4>
+
+          <h4 id="passos-windows">1. Create the installation USB drive</h4>
           <ol>
+            <li>Plug in the USB drive and open Rufus.</li>
+            <li>Under <strong>Device</strong>, check that the right USB drive is selected.</li>
+            <li>Under <strong>Boot selection</strong>, click <strong>SELECT</strong> and choose the Windows 11 ISO.</li>
+            <li>Under <strong>Image option</strong>, keep "Standard Windows installation".</li>
+            <li>Under <strong>Partition scheme</strong>, use "GPT" and, under <strong>Target system</strong>, "UEFI (non CSM)". Leave everything else as it is.</li>
             <li>
-              Download the media creation tool:
+              Click <strong>START</strong>. Rufus asks whether you want to customize the installation. For a regular install, leave everything unticked. The options that raise the most questions are:
               <ul>
-                <li><a href="https://www.microsoft.com/en-us/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> (support ended in October 2025; choose Windows 11 if your PC supports it)</li>
-                <li><a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a></li>
+                <li><strong>Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0:</strong> Only for PCs that don't meet the Windows 11 requirements. Microsoft <a href="https://support.microsoft.com/en-us/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">doesn't recommend it</a> and doesn't guarantee updates on those PCs.</li>
+                <li><strong>Remove requirement for an online Microsoft account:</strong> Lets you use Windows with a local account.</li>
+                <li><strong>SILENTLY erase disk and install:</strong> Don't tick this. It erases the first disk it finds without asking for confirmation.</li>
               </ul>
             </li>
-            <li>The instructions for creating bootable installation media are in the tab that starts with "Using the tool to create installation media..."</li>
-            <li>Alternatively, see: <a href="https://www.msi.com/support/technical_details/MB_OS_Installation" target="_blank" rel="noopener noreferrer">How to install Windows 10? – MSI Support</a></li>
+            <li>Click <strong>OK</strong>, confirm the warning that the USB drive will be erased and wait for it to finish.</li>
+            <li>Optional: copy the network driver (Wi-Fi or Ethernet) from your motherboard manufacturer's website to the USB drive. It helps if Windows doesn't detect the internet connection, which is common with recent motherboards.</li>
           </ol>
+
+          <h4 id="instalar-pelo-pendrive">2. Install Windows</h4>
+          <ol>
+            <li>Plug the USB drive into the PC that will get Windows and turn it on.</li>
+            <li>As soon as the PC turns on, press the boot menu key repeatedly and choose the USB drive. It's usually F8 (ASUS), F11 (MSI and ASRock) or F12 (Gigabyte). If that doesn't work, check your motherboard's manual.</li>
+            <li>Choose the language and keyboard.</li>
+            <li>Select "Install Windows 11" and tick the box confirming that everything will be deleted.</li>
+            <li>If the installer asks for a product key and Windows was already activated on this PC, click "I don't have a product key" and choose the same edition as before (Home or Pro, for example).</li>
+            <li>
+              When choosing where to install, delete the partitions on the disk that will get Windows, select the unallocated space and continue.
+              <p class="callout-warning">⚠ <strong>Attention:</strong> If there is more than one disk, check the size of each one before deleting any partition. If in doubt, turn off the PC and disconnect the other disks.</p>
+            </li>
+            <li>Click "Install". The PC will restart a few times. If the installer's first screen appears again, remove the USB drive and restart.</li>
+          </ol>
+
+          <h4 id="depois-de-instalar-windows">3. After installing</h4>
+          <ul>
+            <li><strong>Updates:</strong> Open Windows Update and install everything available.</li>
+            <li><strong>Drivers:</strong> Download the graphics card and motherboard drivers from the manufacturers' websites.</li>
+            <li><strong>Activation:</strong> Check under Settings &gt; System &gt; Activation. If the PC already had a digital license for the same edition, Windows usually reactivates by itself once it's online. If you replaced the motherboard, you may need to activate it again.</li>
+          </ul>
         </article>
 
         <!-- Subsection: DDU -->

@@ -168,7 +168,8 @@ em     { font-style: italic; }
 s      { text-decoration: line-through; color: var(--text-muted); }
 
 ul, ol {
-  padding-left: 1.5rem;
+  /* "1. " is 3ch wide; the rest sets the numbers slightly in from the title */
+  padding-left: 4.5ch;
   margin-bottom: 1rem;
 }
 ul li, ol li {
@@ -581,10 +582,6 @@ blockquote {
   font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.7;
-}
-.callout-card ol,
-.callout-card ul {
-  padding-left: 1.3rem;
 }
 
 /* Bottleneck grid (Section 2) */
