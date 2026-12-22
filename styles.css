@@ -564,12 +564,9 @@ blockquote {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 22px;
+  position: relative;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), border-color var(--transition);
-}
-.callout-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-dark);
+  transition: box-shadow var(--transition);
 }
 
 .callout-card--wide {
@@ -601,10 +598,14 @@ blockquote {
   overflow: hidden;
   transition: box-shadow var(--transition);
 }
-.gargalo-item:hover {
+
+/* Hover effect shared by both card types: shadow + accent line at the bottom */
+.gargalo-item:hover,
+.callout-card:hover {
   box-shadow: var(--shadow-md);
 }
-.gargalo-item::after {
+.gargalo-item::after,
+.callout-card::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -612,10 +613,12 @@ blockquote {
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 0 0 var(--radius) var(--radius); /* follow the card's corners */
   opacity: 0;
   transition: opacity var(--transition);
 }
-.gargalo-item:hover::after { opacity: 1; }
+.gargalo-item:hover::after,
+.callout-card:hover::after { opacity: 1; }
 
 .gargalo-item h3::before { display: none; }
 
