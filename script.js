@@ -255,7 +255,18 @@
       }
     });
 
-    heading.appendChild(btn);
+    // Keep the button on the same line as the last word: wrapping on its own
+    // would leave an empty row under the title.
+    var last = heading.lastChild;
+    if (last.nodeType === Node.TEXT_NODE) {
+      var keep = document.createElement('span');
+      keep.className = 'anchor-keep';
+      keep.appendChild(last.splitText(last.data.trimEnd().lastIndexOf(' ') + 1));
+      keep.appendChild(btn);
+      heading.appendChild(keep);
+    } else {
+      heading.appendChild(btn);
+    }
   });
 
   /* -------------------------------------------------------
