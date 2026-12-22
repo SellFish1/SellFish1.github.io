@@ -543,25 +543,57 @@
 
         <!-- Subsection: Como instalar Windows -->
         <article class="doc-article">
-          <h3 id="instalar-windows">Como instalar ou reinstalar o Windows</h3>
-          <p>A reinstalação do Windows pode corrigir rapidamente muitos problemas, como malware, problemas de driver, etc.</p>
+          <h3 id="instalar-windows">Como instalar ou reinstalar o Windows com o Rufus</h3>
+          <p>Reinstalar o Windows pode corrigir rapidamente muitos problemas, como malware e falhas de driver. Este guia faz uma instalação limpa do Windows 11 com o Rufus, um programa gratuito que transforma um pendrive em instalador do Windows.</p>
+          <p class="callout-warning">⚠ <strong>Atenção:</strong> O Rufus apaga tudo o que estiver no pendrive, e a instalação limpa apaga seus arquivos, programas e configurações. Faça backup antes de começar e, se usar o BitLocker, guarde a chave de recuperação.</p>
+
           <h4 id="prerequisitos-windows">Você precisará de:</h4>
           <ul>
-            <li>Uma unidade USB com pelo menos 8 GB de capacidade.</li>
-            <li>Um computador funcionando.</li>
+            <li>Um pendrive de 16 GB ou mais. A imagem do Windows 11 tem entre 7 e 8 GB e pode não caber em um de 8 GB.</li>
+            <li>Um computador com Windows funcionando.</li>
+            <li>O <a href="https://rufus.ie/pt_BR/" target="_blank" rel="noopener noreferrer">Rufus</a>, baixado do site oficial.</li>
+            <li>A imagem (ISO) do Windows 11, baixada do <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">site da Microsoft</a>, na seção "Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64".</li>
           </ul>
-          <h4 id="passos-windows">Passos:</h4>
+
+          <h4 id="passos-windows">1. Crie o pendrive de instalação</h4>
           <ol>
+            <li>Conecte o pendrive e abra o Rufus.</li>
+            <li>Em <strong>Dispositivo</strong>, confira se o pendrive certo está selecionado.</li>
+            <li>Em <strong>Seleção de Boot</strong>, clique em <strong>SELECIONAR</strong> e escolha a ISO do Windows 11.</li>
+            <li>Em <strong>Opções da Imagem</strong>, mantenha "Instalação padrão do Windows".</li>
+            <li>Em <strong>Esquema de partição</strong>, use "GPT" e, em <strong>Sistema de destino</strong>, "UEFI (não CSM)". Deixe o restante como está.</li>
             <li>
-              Baixe a ferramenta de criação de mídia:
+              Clique em <strong>INICIAR</strong>. O Rufus pergunta se você quer personalizar a instalação. Para uma instalação comum, deixe tudo desmarcado. As opções que mais geram dúvidas são:
               <ul>
-                <li><a href="https://www.microsoft.com/en-us/software-download/windows10" target="_blank" rel="noopener noreferrer">Windows 10</a> (suporte encerrado em outubro de 2025; prefira o Windows 11 se o seu PC for compatível)</li>
-                <li><a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11</a></li>
+                <li><strong>Remover a exigência de 4GB+ RAM, Secure Boot e TPM 2.0:</strong> Só para PCs que não atendem aos requisitos do Windows 11. A Microsoft <a href="https://support.microsoft.com/pt-br/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">não recomenda</a> e não garante atualizações nesses PCs.</li>
+                <li><strong>Remover a exigência de uma conta online da Microsoft:</strong> Permite usar o Windows com uma conta local.</li>
+                <li><strong>SILENCIOSAMENTE apagar o disco e instalar:</strong> Não marque. Essa opção apaga o primeiro disco que encontrar, sem pedir confirmação.</li>
               </ul>
             </li>
-            <li>As instruções para criar a mídia de instalação inicializável estarão na guia que começa com "Usando a ferramenta para criar mídia de instalação..."</li>
-            <li>Como alternativa, consulte: <a href="https://www.msi.com/support/technical_details/MB_OS_Installation" target="_blank" rel="noopener noreferrer">Como instalar o Windows 10? – Suporte MSI</a></li>
+            <li>Clique em <strong>OK</strong>, confirme o aviso de que o pendrive será apagado e aguarde a gravação terminar.</li>
+            <li>Opcional: copie para o pendrive o driver de rede (Wi-Fi ou Ethernet) do site da fabricante da sua placa-mãe. Ele ajuda se o Windows não reconhecer a internet, o que é comum em placas-mãe recentes.</li>
           </ol>
+
+          <h4 id="instalar-pelo-pendrive">2. Instale o Windows</h4>
+          <ol>
+            <li>Conecte o pendrive ao PC que receberá o Windows e ligue-o.</li>
+            <li>Assim que o PC ligar, pressione várias vezes a tecla do menu de boot e escolha o pendrive. Em geral, é F8 (ASUS), F11 (MSI e ASRock) ou F12 (Gigabyte). Se não funcionar, consulte o manual da placa-mãe.</li>
+            <li>Escolha o idioma e o teclado.</li>
+            <li>Selecione "Instalar o Windows 11" e marque a caixa que confirma que tudo será excluído.</li>
+            <li>Se o instalador pedir a chave do produto e este PC já tinha o Windows ativado, clique em "Não tenho uma chave do produto" e escolha a mesma edição de antes (Home ou Pro, por exemplo).</li>
+            <li>
+              Na escolha do local de instalação, exclua as partições do disco que receberá o Windows, selecione o espaço não alocado e avance.
+              <p class="callout-warning">⚠ <strong>Atenção:</strong> Se houver mais de um disco, confira o tamanho de cada um antes de excluir qualquer partição. Na dúvida, desligue o PC e desconecte os outros discos.</p>
+            </li>
+            <li>Clique em "Instalar". O PC reiniciará algumas vezes. Se a primeira tela do instalador aparecer de novo, remova o pendrive e reinicie.</li>
+          </ol>
+
+          <h4 id="depois-de-instalar-windows">3. Depois de instalar</h4>
+          <ul>
+            <li><strong>Atualizações:</strong> Abra o Windows Update e instale tudo o que estiver disponível.</li>
+            <li><strong>Drivers:</strong> Baixe os da placa de vídeo e da placa-mãe nos sites das fabricantes.</li>
+            <li><strong>Ativação:</strong> Confira em Configurações &gt; Sistema &gt; Ativação. Se o PC já tinha uma licença digital da mesma edição, o Windows costuma ser reativado sozinho ao se conectar à internet. Se você trocou a placa-mãe, talvez seja preciso ativá-lo de novo.</li>
+          </ul>
         </article>
 
         <!-- Subsection: DDU -->
