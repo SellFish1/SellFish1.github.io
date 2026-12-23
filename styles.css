@@ -72,28 +72,30 @@
      --danger (#ff6b6b) on --surface          ≈  5.4:1  ✅
      --success (#00d68f) on --surface         ≈  8.0:1  ✅
    ============================================================ */
-[data-theme="dark"] {
-  --bg:          #121212;
-  --bg-alt:      #161616;
-  --surface:     #1e1e1e;
-  --text:        #e0e0e0;
-  --text-muted:  #b0b0b0;
-  --text-faint:  #949494;
-  --accent:      #00c8ff;
-  --accent-dim:  rgba(0, 200, 255, 0.10);
-  --accent-dark: #00c8ff;
-  --danger:      #ff6b6b;
-  --success:     #00d68f;
-  --border:      #333333;
-  --border-dark: #444444;
-  --shadow-sm:   0 1px 6px rgba(0,0,0,.35);
-  --shadow-md:   0 4px 18px rgba(0,0,0,.50);
-  --shadow-lg:   0 8px 36px rgba(0,0,0,.65);
-  /* Footer stays dark-on-dark, not inverted */
-  --footer-bg:            #0a0a0a;
-  --footer-color:         #e0e0e0;
-  --footer-note-color:    rgba(224, 224, 224, 0.65);
-  --footer-bracket-color: rgba(224, 224, 224, 0.55);
+@media screen {
+  [data-theme="dark"] {
+    --bg:          #121212;
+    --bg-alt:      #161616;
+    --surface:     #1e1e1e;
+    --text:        #e0e0e0;
+    --text-muted:  #b0b0b0;
+    --text-faint:  #949494;
+    --accent:      #00c8ff;
+    --accent-dim:  rgba(0, 200, 255, 0.10);
+    --accent-dark: #00c8ff;
+    --danger:      #ff6b6b;
+    --success:     #00d68f;
+    --border:      #333333;
+    --border-dark: #444444;
+    --shadow-sm:   0 1px 6px rgba(0,0,0,.35);
+    --shadow-md:   0 4px 18px rgba(0,0,0,.50);
+    --shadow-lg:   0 8px 36px rgba(0,0,0,.65);
+    /* Footer stays dark-on-dark, not inverted */
+    --footer-bg:            #0a0a0a;
+    --footer-color:         #e0e0e0;
+    --footer-note-color:    rgba(224, 224, 224, 0.65);
+    --footer-bracket-color: rgba(224, 224, 224, 0.55);
+  }
 }
 
 /* Hint to browser chrome (scrollbars, input fields) */
@@ -342,15 +344,7 @@ ul ul, ol ol, ul ol, ol ul {
   line-height: 1.8;
 }
 
-/* Inline table of contents */
-.hero-index {
-  display: inline-block;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  padding: 20px 24px;
-  background: var(--surface);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
+/* Start by goal: four cards linking straight to the right topics */
 .index-label {
   display: block;
   font-size: 0.65rem;
@@ -359,33 +353,40 @@ ul ul, ol ol, ul ol, ol ul {
   color: var(--accent-dark);
   margin-bottom: 12px;
 }
-.index-list {
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.goal-card {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.goal-card ul {
   list-style: none;
+  margin: 8px 0 0;
   padding: 0;
-  margin: 0;
-  counter-reset: idx;
 }
-.index-list li {
-  counter-increment: idx;
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  margin-bottom: 6px;
+.goal-card li { margin: 0; }
+.goal-card a {
+  display: block;
+  padding: 3px 0;
   font-size: 0.8rem;
-}
-.index-list li::before {
-  content: counter(idx, decimal-leading-zero);
-  color: var(--text-faint);
-  font-size: 0.7rem;
-  flex-shrink: 0;
-  width: 24px;
-}
-.index-list a {
   color: var(--text-muted);
   text-decoration: none;
-  transition: color var(--transition);
 }
-.index-list a:hover { color: var(--accent-dark); }
+.goal-card .goal-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.goal-card a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
 
 /* Background decoration — subtle dot grid */
 .hero-decoration {
@@ -413,6 +414,7 @@ ul ul, ol ol, ul ol, ol ul {
    ============================================================ */
 .doc-section {
   padding: 72px 0;
+  overflow-x: clip;   /* the hidden "copy link" tooltips must not widen the page */
   border-bottom: 1px solid var(--border);
   /* All sections share the same --bg; .doc-section--alt class retained in HTML
      for potential future use but no longer applies a distinct background. */
@@ -538,9 +540,9 @@ blockquote {
    8. CARDS & GRIDS
    ============================================================ */
 
-/* Card titles — one look for all three card types, whether h3 or h4 */
+/* Card titles — one look for all three card types */
 .callout-card h4,
-.gargalo-item h3,
+.gargalo-item h4,
 .pressure-card h4 {
   margin: 0 0 12px;
   padding-left: 0;
@@ -619,8 +621,6 @@ blockquote {
 }
 .gargalo-item:hover::after,
 .callout-card:hover::after { opacity: 1; }
-
-.gargalo-item h3::before { display: none; }
 
 .gargalo-item p {
   font-size: 0.83rem;
@@ -864,12 +864,6 @@ blockquote {
   border-radius: var(--radius);
   overflow-wrap: anywhere;
 }
-/* Headings are uppercase by design; commands must keep their real case */
-.doc-article h4 code {
-  text-transform: none;
-  letter-spacing: normal;
-  font-size: 0.95em;
-}
 
 /* Icon visibility — swap based on active theme */
 .theme-toggle .icon-sun  { display: none;  }
@@ -964,6 +958,269 @@ h4:hover .anchor-btn,
 }
 
 /* ============================================================
+   IN-SECTION INDEX — built by script.js from the section's titles
+       Default : a collapsible box under the section title.
+       .toc-side (set on <html> when the margin has room): the same
+       box sits beside the text and stays in view while scrolling.
+   ============================================================ */
+.section-inner { position: relative; }
+
+.section-toc {
+  margin: -24px 0 40px;
+  font-size: 0.75rem;
+}
+.toc-toggle {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.toc-toggle::after { content: '+'; }
+.toc-toggle[aria-expanded="true"]::after { content: '−'; }
+.toc-toggle:hover { color: var(--accent-dark); border-color: var(--accent); }
+.toc-title {
+  display: none;
+  margin-bottom: 8px;
+  padding-left: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.toc-list,
+.toc-sub {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc-toggle[aria-expanded="true"] ~ .toc-list {
+  display: block;
+  margin-top: 8px;
+}
+:root:not(.toc-side) .toc-sub { display: block; }
+.section-toc li { margin: 0; line-height: 1.45; }
+.section-toc a {
+  display: block;
+  padding: 6px 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-left: 2px solid var(--border);
+}
+.section-toc .toc-sub a { padding: 4px 10px 4px 22px; }
+.section-toc a:hover { color: var(--accent-dark); }
+.section-toc a[aria-current] {
+  color: var(--accent-dark);
+  border-left-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.toc-side .section-toc {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: min(240px, calc((100vw - var(--max-w)) / 2 - 36px));
+  margin: 0;
+}
+.toc-side .toc-box {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  max-height: calc(100vh - var(--nav-h) - 48px);
+  overflow-y: auto;
+}
+.toc-side .toc-toggle { display: none; }
+.toc-side .toc-title,
+.toc-side .toc-list,
+.toc-side .topic-open > .toc-sub { display: block; }
+
+/* ============================================================
+   STEP CHECKLISTS & COMMANDS
+   ============================================================ */
+
+/* <ol class="steps">: script.js adds a checkbox before each number */
+.steps-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 28px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.has-checks { padding-left: calc(4.5ch + 26px); }
+.has-checks > li { position: relative; }
+.has-checks > li.done { color: var(--text-muted); }
+.step-check {
+  position: absolute;
+  left: calc(-3ch - 28px);
+  top: 0.22em;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-dark);
+  cursor: pointer;
+}
+
+/* A command to run, with its copy button */
+.command {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px 8px 8px 14px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.doc-article .command code {
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.small-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.small-btn:hover { color: var(--accent-dark); border-color: var(--accent); }
+
+.toc-toggle:focus-visible,
+.small-btn:focus-visible,
+.step-check:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   DIAGRAMS
+   ============================================================ */
+
+/* Case airflow: arrows are dashed so they can flow on hover */
+.flow-in  { color: var(--accent-dark); font-weight: 600; }
+.flow-out { color: var(--danger); font-weight: 600; }
+.airflow {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto 14px;
+  fill: none;
+  stroke-width: 4;
+}
+.airflow .case { stroke: var(--text-faint); stroke-width: 2; }
+.airflow .in   { stroke: var(--accent-dark); }
+.airflow .out  { stroke: var(--danger); }
+.airflow .flow { stroke-dasharray: 8 4; }
+
+/* Power connectors */
+.plug-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+.plug-grid li {
+  margin: 0;
+  padding: 12px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+.plug-grid strong,
+.plug-grid span { display: block; }
+.plug-grid span { color: var(--text-muted); }
+.plug-grid svg {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  margin: 0 auto 8px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+.plug-grid .pins        { stroke: var(--accent-dark); stroke-width: 8; stroke-dasharray: 8 4; }
+.plug-grid .pins--small { stroke-width: 6; stroke-dasharray: 6 2.73; }
+.plug-grid .pins--thin  { stroke-dasharray: 3 2.07; }
+.plug-grid .holes       { stroke: var(--accent-dark); }
+
+/* Enlarge: offered only while the picture is shown much smaller than it is */
+.zoom-btn { display: none; margin: 8px 0 16px; }
+.can-zoom { cursor: zoom-in; }
+.can-zoom + .zoom-btn { display: inline-block; }
+.doc-article img { margin-bottom: 8px; }
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  overflow: auto;
+  background: #ffffff;
+}
+.lightbox img { max-width: none; }
+.lightbox .small-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  padding: 10px 16px;
+}
+
+/* ============================================================
+   MOTION — each one says something: content arriving, where a link
+   took you, which way the air moves. Nothing loops on its own.
+   ============================================================ */
+.reveal-target { opacity: 0; }
+.reveal-target.revealed {
+  opacity: 1;
+  animation: reveal 0.25s ease-out;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+h2:target, h3:target, h4:target {
+  border-radius: var(--radius);
+  animation: arrive 3s ease-out;
+}
+@keyframes arrive {
+  0%, 70% { background: var(--accent-dim); box-shadow: 0 0 0 6px var(--accent-dim); }
+}
+
+.pressure-card:hover .flow { animation: flow 0.6s linear infinite; }
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+
+/* System setting "reduce motion": nothing moves; colour changes stay */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .main-nav,
+  .hamburger-bar { transition: none !important; }
+  .reveal-target.revealed,
+  .pressure-card:hover .flow { animation: none; }
+}
+
+/* ============================================================
    TEXT WIDTH OPTION — [data-width] on <html>, set by .width-toggle
        Only applies above 1080px, where even the widest step fits.
        Narrower windows hide the button and use the standard width,
@@ -976,7 +1233,7 @@ h4:hover .anchor-btn,
 
 /* ============================================================
    13. RESPONSIVE — navigation ≤1080px
-       Below this width the six links no longer fit on one line
+       Below this width the links no longer fit on one line
        next to the logo and buttons, so they move into the ☰ menu.
    ============================================================ */
 @media (max-width: 1080px) {
@@ -1033,14 +1290,14 @@ h4:hover .anchor-btn,
 
   /* Hero */
   .hero { padding: 48px 0 40px; }
-  .hero-index { display: block; }
   .deco-grid  { width: 200px; height: 200px; }
 
   /* Sections */
   .doc-section { padding: 48px 0; }
   .section-header { margin-bottom: 32px; }
 
-  /* Callout grid: single column */
+  /* Card grids: single column */
+  .goal-grid,
   .callout-grid,
   .gargalo-grid {
     grid-template-columns: 1fr;
@@ -1066,4 +1323,23 @@ h4:hover .anchor-btn,
     padding: 0 16px;
   }
   .hero-title { letter-spacing: -0.025em; }
+}
+
+/* ============================================================
+   15. PRINT — the text and pictures, without the controls
+   ============================================================ */
+@media print {
+  :root { color-scheme: light !important; }
+  .site-header,
+  .hero-decoration,
+  .index-label,
+  .goal-grid,
+  .section-toc,
+  .steps-bar,
+  .anchor-btn,
+  .small-btn { display: none !important; }
+  .reveal-target { opacity: 1; animation: none !important; }
+  h2, h3, h4 { break-after: avoid; }
+  img,
+  .callout-card, .gargalo-item, .pressure-card, .plug-grid li { break-inside: avoid; }
 }
