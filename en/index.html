@@ -5,8 +5,8 @@
               (PT-BR) section by section and keeps the SAME heading ids, so the
               language switch can jump to the same #section in either version.
               When you change one page, update the other too.
-  Sections  : Header/Nav | Forums | Planning | Bottlenecks | Components |
-              Connections | Operating System | Footer
+  Sections  : Header/Nav | Planning | Components | Connections |
+              Operating System | Troubleshooting and Support | Footer
 -->
 <html lang="en">
 <head>
@@ -98,12 +98,11 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="#comunicacao" class="nav-link"><span class="nav-num">01.</span> Forums</a></li>
-          <li><a href="#planejamento" class="nav-link"><span class="nav-num">02.</span> Planning</a></li>
-          <li><a href="#gargalos" class="nav-link"><span class="nav-num">03.</span> Bottlenecks</a></li>
-          <li><a href="#componentes" class="nav-link"><span class="nav-num">04.</span> Components</a></li>
-          <li><a href="#conexoes" class="nav-link"><span class="nav-num">05.</span> Connections</a></li>
-          <li><a href="#sistema" class="nav-link"><span class="nav-num">06.</span> System</a></li>
+          <li><a href="#planejamento" class="nav-link"><span class="nav-num">01.</span> Planning</a></li>
+          <li><a href="#componentes" class="nav-link"><span class="nav-num">02.</span> Components</a></li>
+          <li><a href="#conexoes" class="nav-link"><span class="nav-num">03.</span> Connections</a></li>
+          <li><a href="#sistema" class="nav-link"><span class="nav-num">04.</span> System</a></li>
+          <li><a href="#problemas" class="nav-link"><span class="nav-num">05.</span> Troubleshooting</a></li>
         </ul>
       </nav>
     </div>
@@ -118,17 +117,47 @@
         <span class="hero-accent">PC Building Guide</span>
       </h1>
       <p class="hero-sub">Planning, components, installation and communication — everything you need to know before building your machine.</p>
-      <div class="hero-index">
-        <span class="index-label">CONTENTS</span>
-        <ol class="index-list">
-          <li><a href="#comunicacao">Effective Communication in Forums</a></li>
-          <li><a href="#planejamento">Planning and Buying</a></li>
-          <li><a href="#gargalos">Understanding Bottlenecks and Dynamic Systems</a></li>
-          <li><a href="#componentes">Choosing Components</a></li>
-          <li><a href="#conexoes">Connections and Installation</a></li>
-          <li><a href="#sistema">Operating System and Drivers</a></li>
-        </ol>
-      </div>
+      <p class="index-label" id="goals-label">WHAT DO YOU WANT TO DO?</p>
+      <nav class="goal-grid" aria-labelledby="goals-label">
+        <div class="goal-card">
+          <a class="goal-title" href="#planejamento">Choose the parts</a>
+          <ul>
+            <li><a href="#componentes-vs-premontado">Build or buy prebuilt?</a></li>
+            <li><a href="#info-configuracao">Ask for a recommendation</a></li>
+            <li><a href="#gargalos-titulo">Understand bottlenecks</a></li>
+            <li><a href="#placas-mae">Choose the motherboard</a></li>
+            <li><a href="#fontes-alimentacao">Choose the power supply</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#conexoes">Build the PC</a>
+          <ul>
+            <li><a href="#fluxo-ar">Position the fans</a></li>
+            <li><a href="#pressao-gabinete">Balance the airflow</a></li>
+            <li><a href="#conectores-fonte">Connect the power cables</a></li>
+            <li><a href="#painel-frontal">Connect the front panel</a></li>
+            <li><a href="#rgb-argb">Connect RGB and fans</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#sistema">Install Windows</a>
+          <ul>
+            <li><a href="#atualizar-bios">Do I need to update the BIOS?</a></li>
+            <li><a href="#passos-windows">Create the USB drive</a></li>
+            <li><a href="#instalar-pelo-pendrive">Install from the USB drive</a></li>
+            <li><a href="#depois-de-instalar-windows">What to do afterwards</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#problemas">Fix a problem</a>
+          <ul>
+            <li><a href="#verificacoes-integridade">Check Windows and the disk</a></li>
+            <li><a href="#ddu">Clean out the graphics driver</a></li>
+            <li><a href="#instalar-windows">Reinstall Windows</a></li>
+            <li><a href="#suporte-tecnico">Ask for help in a forum</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
     <div class="hero-decoration" aria-hidden="true">
       <div class="deco-grid"></div>
@@ -137,111 +166,13 @@
 
   <main id="main-content">
 
-    <!-- ===== SECTION 1: FORUM COMMUNICATION ===== -->
-    <section id="comunicacao" class="doc-section doc-section--alt">
+    <!-- ===== SECTION 1: PLANNING AND BUYING ===== -->
+    <section id="planejamento" class="doc-section doc-section--alt">
       <div class="section-inner">
         <header class="section-header">
           <span class="section-num">01</span>
-          <h2 class="section-title" id="comunicacao-titulo">Effective Communication in Forums</h2>
-        </header>
-
-        <!-- Subsection: Asking better questions -->
-        <article class="doc-article">
-          <h3 id="nao-peca-para-perguntar">Don't Ask to Ask, Just Ask</h3>
-          <p>In chat rooms (such as forums or programming channels), many people start with something like:</p>
-          <blockquote>"Does anyone here know Java?"</blockquote>
-
-          <h4 id="pergunta-ruim">Why is this kind of question bad?</h4>
-          <ul>
-            <li>It asks for more than it seems to: you are asking someone to take on responsibility and make themselves available to solve a problem, even though that problem may not be well defined.</li>
-            <li>It can make people who do know the answer stay quiet, out of insecurity or because they feel put on the spot.</li>
-            <li>At worst, it looks lazy: it's like saying "I can't be bothered to describe the problem properly, just tell me if someone can help me".</li>
-          </ul>
-
-          <h4 id="solucao-forum">Solution</h4>
-          <p>Don't ask permission to ask your question, just ask it directly and clearly. Describe the problem objectively. This increases the chances that someone who is genuinely interested will take the time to help.</p>
-
-          <div class="example-compare">
-            <div class="example-bad">
-              <span class="example-label">❌ Avoid</span>
-              <p>"Anyone here who knows Java?"</p>
-            </div>
-            <div class="example-good">
-              <span class="example-label">✅ Prefer</span>
-              <p>"How do I [describe the specific problem] in Java? Here are the details and what I've already tried: [other relevant information]."</p>
-            </div>
-          </div>
-
-          <p><strong>Source:</strong> <a href="https://dontasktoask.com/" target="_blank" rel="noopener noreferrer">Don't ask to ask, just ask</a></p>
-        </article>
-
-        <!-- Subsection: Technical support -->
-        <article class="doc-article">
-          <h3 id="suporte-tecnico">How to get better technical support?</h3>
-          <p>When asking for help, it's crucial to give details about your problem. Include all of this information in a <strong>SINGLE</strong> message. People who are helping are more likely to respond when they have details to look at.</p>
-          <p>Examples of details include:</p>
-          <ul>
-            <li>The specific item you're having trouble with and everything you've already tried to fix it.</li>
-            <li>If it's a PC, list all the components and the operating system (with its version).</li>
-            <li>How long the problem has been happening or how many times it has occurred.</li>
-            <li>If there are error codes or messages, list them all.</li>
-            <li>If it's a network or internet problem, list the equipment you're using.</li>
-            <li>If it's a Blue Screen of Death (BSOD) or a Windows crash, list all the error codes, any overclock, XMP/DOCP settings and any recent changes to the system.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===== SECTION 2: PLANNING AND BUYING ===== -->
-    <section id="planejamento" class="doc-section">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">02</span>
           <h2 class="section-title" id="planejamento-titulo">Planning and Buying</h2>
         </header>
-
-        <!-- Subsection: Information for recommendations -->
-        <article class="doc-article">
-          <h3 id="info-configuracao">What information should I provide to get build recommendations?</h3>
-          <p>To get personalised, useful recommendations, it's important to include the following details in your request:</p>
-          <ul>
-            <li><strong>Planned purchase date</strong> — When you plan to buy the system.</li>
-            <li><strong>Budget</strong> — The amount available, including the currency and country (especially if you're considering buying from abroad).</li>
-            <li><strong>Purpose of the system</strong> — Its main use, such as gaming, video editing, 3D modelling, etc.</li>
-            <li><strong>Technical requirements</strong> — Specific details, such as the games or software you plan to use and the level of performance you want (e.g. graphics settings and average FPS).</li>
-            <li><strong>Peripherals and connectivity</strong> — If you need monitors, a keyboard, a mouse, or Wi-Fi/Bluetooth, include that too, along with the resolution and refresh rate you want.</li>
-            <li><strong>Style and aesthetic preferences</strong> — If you have visual preferences, such as RGB lighting, specific colours (black, white, etc.) or a particular theme, mention them as well.</li>
-          </ul>
-          <p>This information will help put together a build that better fits your needs and expectations.</p>
-        </article>
-
-        <!-- Subsection: Why not plan ahead -->
-        <article class="doc-article">
-          <h3 id="nao-planejar-lista">Why isn't it recommended to plan a parts list far in advance?</h3>
-          <p>There are six main reasons to avoid it:</p>
-          <ol>
-            <li><strong>Price changes</strong> — Prices change constantly.</li>
-            <li><strong>Competitors' price drops</strong> — Cheaper or better alternatives may appear, making your list less efficient.</li>
-            <li><strong>Unstable availability</strong> — Products may go out of stock or be discontinued.</li>
-            <li><strong>New product launches</strong> — More advanced options may become available.</li>
-            <li><strong>Confirmation bias and the sunk cost fallacy</strong> — You may cling to your first list even when better choices exist.</li>
-            <li><strong>Unnecessary effort</strong> — After many changes, you'll probably end up with the same final list anyway, so save yourself the effort.</li>
-          </ol>
-        </article>
-
-        <!-- Subsection: Why not buy over time -->
-        <article class="doc-article">
-          <h3 id="nao-comprar-ao-longo">Why not buy parts over time?</h3>
-          <p>There are five reasons to avoid this approach:</p>
-          <ol>
-            <li><strong>Outdated list</strong> — With stock and prices changing, you'll have to keep revising the list.</li>
-            <li><strong>Obsolescence</strong> — By the time you finish buying, the first parts you bought may already be outdated.</li>
-            <li><strong>Return problems</strong> — Return windows and RMA periods may not overlap, making it harder to exchange faulty parts.</li>
-            <li><strong>No real benefit</strong> — A PC only works once all the required parts are there. Buying a little at a time brings no practical advantage.</li>
-            <li><strong>Better value</strong> — Building and buying the list all at once at the end of your research period gives you a more efficient build.</li>
-          </ol>
-        </article>
 
         <!-- Subsection: Separate components vs. prebuilt -->
         <article class="doc-article">
@@ -308,67 +239,32 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- ===== SECTION 3: BOTTLENECKS ===== -->
-    <section id="gargalos" class="doc-section doc-section--alt">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">03</span>
-          <h2 class="section-title" id="gargalos-titulo">Understanding Bottlenecks</h2>
-        </header>
-
+        <!-- Subsection: Why not plan ahead -->
         <article class="doc-article">
-          <div class="gargalo-grid">
-
-            <div class="gargalo-item">
-              <h3 id="sistemas-dinamicos">Dynamic systems</h3>
-              <p>A computer is a parallel, interdependent system. The workload changes constantly. In games, for example, sometimes the CPU is under more load, sometimes the GPU.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="medicoes-falhas">Simplified measurements are flawed</h3>
-              <p>Saying that "the CPU bottlenecks the GPU by 15%" ignores the variable, multidimensional nature of the system.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="dependencia-contexto">Depends on context and architecture</h3>
-              <p>Every game and hardware architecture uses resources differently. Different graphics settings, resolutions and more all influence where the bottleneck will be. Modern CPUs and GPUs have multiple units and variable behaviour, which makes the "bottleneck" something fluid.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="baixa-previsibilidade">Low predictability</h3>
-              <p>Even precise measurements lose their validity with updates, new games and technological change.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="visao-pragmatica">A pragmatic view</h3>
-              <p>A more powerful component is rarely a waste — it improves overall efficiency, gives headroom for the future and increases stability.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="engenharia-sistemas">Systems engineering</h3>
-              <p>Systems are designed with headroom and synergy, not for full utilisation all the time. Idle capacity is an operational reserve, not waste.</p>
-            </div>
-
-          </div>
-
-          <div class="conclusion-block">
-            <p><strong>Conclusion:</strong> The traditional idea of a bottleneck is an oversimplification. The goal should be balance and flexibility between components, rather than being guided by linear "limitation" metrics. For example, check the maximum FPS the CPU can deliver in a given game and see whether that's enough for your use, then look at how much FPS your GPU produces. Even if the CPU limits things a little (leaving the GPU partly idle), go back to the "Systems engineering" point to understand why this isn't necessarily bad for your experience. And keep in mind that this measurement is limited and specific to your case.</p>
-          </div>
+          <h3 id="nao-planejar-lista">Why isn't it recommended to plan a parts list far in advance?</h3>
+          <p>There are six main reasons to avoid it:</p>
+          <ol>
+            <li><strong>Price changes</strong> — Prices change constantly.</li>
+            <li><strong>Competitors' price drops</strong> — Cheaper or better alternatives may appear, making your list less efficient.</li>
+            <li><strong>Unstable availability</strong> — Products may go out of stock or be discontinued.</li>
+            <li><strong>New product launches</strong> — More advanced options may become available.</li>
+            <li><strong>Confirmation bias and the sunk cost fallacy</strong> — You may cling to your first list even when better choices exist.</li>
+            <li><strong>Unnecessary effort</strong> — After many changes, you'll probably end up with the same final list anyway, so save yourself the effort.</li>
+          </ol>
         </article>
 
-      </div>
-    </section>
-
-    <!-- ===== SECTION 4: COMPONENTS ===== -->
-    <section id="componentes" class="doc-section">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">04</span>
-          <h2 class="section-title" id="componentes-titulo">Choosing Components</h2>
-        </header>
+        <!-- Subsection: Why not buy over time -->
+        <article class="doc-article">
+          <h3 id="nao-comprar-ao-longo">Why not buy parts over time?</h3>
+          <p>There are five reasons to avoid this approach:</p>
+          <ol>
+            <li><strong>Outdated list</strong> — With stock and prices changing, you'll have to keep revising the list.</li>
+            <li><strong>Obsolescence</strong> — By the time you finish buying, the first parts you bought may already be outdated.</li>
+            <li><strong>Return problems</strong> — Return windows and RMA periods may not overlap, making it harder to exchange faulty parts.</li>
+            <li><strong>No real benefit</strong> — A PC only works once all the required parts are there. Buying a little at a time brings no practical advantage.</li>
+            <li><strong>Better value</strong> — Building and buying the list all at once at the end of your research period gives you a more efficient build.</li>
+          </ol>
+        </article>
 
         <!-- Subsection: Why not buy by brand alone -->
         <article class="doc-article">
@@ -384,6 +280,90 @@
           <div class="conclusion-block">
             <p>Ultimately, the ideal is to <strong>compare specifications, value for money, reviews and your personal needs</strong>, and only then consider the brand as <em>one</em> of the factors — not the only one.</p>
           </div>
+        </article>
+
+        <!-- Subsection: Information for recommendations -->
+        <article class="doc-article">
+          <h3 id="info-configuracao">What information should I provide to get build recommendations?</h3>
+          <p>To get personalised, useful recommendations, it's important to include the following details in your request:</p>
+          <ul>
+            <li><strong>Planned purchase date</strong> — When you plan to buy the system.</li>
+            <li><strong>Budget</strong> — The amount available, including the currency and country (especially if you're considering buying from abroad).</li>
+            <li><strong>Purpose of the system</strong> — Its main use, such as gaming, video editing, 3D modelling, etc.</li>
+            <li><strong>Technical requirements</strong> — Specific details, such as the games or software you plan to use and the level of performance you want (e.g. graphics settings and average FPS).</li>
+            <li><strong>Peripherals and connectivity</strong> — If you need monitors, a keyboard, a mouse, or Wi-Fi/Bluetooth, include that too, along with the resolution and refresh rate you want.</li>
+            <li><strong>Style and aesthetic preferences</strong> — If you have visual preferences, such as RGB lighting, specific colours (black, white, etc.) or a particular theme, mention them as well.</li>
+          </ul>
+          <p>This information will help put together a build that better fits your needs and expectations.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: COMPONENTS ===== -->
+    <section id="componentes" class="doc-section">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="componentes-titulo">Choosing Components</h2>
+        </header>
+
+        <!-- Subsection: Understanding Bottlenecks -->
+        <article id="gargalos" class="doc-article">
+          <h3 id="gargalos-titulo">Understanding Bottlenecks</h3>
+          <div class="gargalo-grid">
+
+            <div class="gargalo-item">
+              <h4 id="sistemas-dinamicos">Dynamic systems</h4>
+              <p>A computer is a parallel, interdependent system. The workload changes constantly. In games, for example, sometimes the CPU is under more load, sometimes the GPU.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="medicoes-falhas">Simplified measurements are flawed</h4>
+              <p>Saying that "the CPU bottlenecks the GPU by 15%" ignores the variable, multidimensional nature of the system.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="dependencia-contexto">Depends on context and architecture</h4>
+              <p>Every game and hardware architecture uses resources differently. Different graphics settings, resolutions and more all influence where the bottleneck will be. Modern CPUs and GPUs have multiple units and variable behaviour, which makes the "bottleneck" something fluid.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="baixa-previsibilidade">Low predictability</h4>
+              <p>Even precise measurements lose their validity with updates, new games and technological change.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="visao-pragmatica">A pragmatic view</h4>
+              <p>A more powerful component is rarely a waste — it improves overall efficiency, gives headroom for the future and increases stability.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="engenharia-sistemas">Systems engineering</h4>
+              <p>Systems are designed with headroom and synergy, not for full utilisation all the time. Idle capacity is an operational reserve, not waste.</p>
+            </div>
+
+          </div>
+
+          <div class="conclusion-block">
+            <p><strong>Conclusion:</strong> The traditional idea of a bottleneck is an oversimplification. The goal should be balance and flexibility between components, rather than being guided by linear "limitation" metrics. For example, check the maximum FPS the CPU can deliver in a given game and see whether that's enough for your use, then look at how much FPS your GPU produces. Even if the CPU limits things a little (leaving the GPU partly idle), go back to the "Systems engineering" point to understand why this isn't necessarily bad for your experience. And keep in mind that this measurement is limited and specific to your case.</p>
+          </div>
+        </article>
+
+        <!-- Subsection: Motherboards -->
+        <article class="doc-article">
+          <h3 id="placas-mae">Motherboards</h3>
+
+          <h4 id="vrm">What is a motherboard's VRM?</h4>
+          <p>A motherboard's Voltage Regulator Module (VRM) is essential for managing power delivery. It takes the higher voltage from the power supply (PSU), usually 12 volts, and converts it to the lower, stable voltage the CPU needs, commonly between 0.9 and 1.5 volts. This ensures the CPU and other components receive clean, reliable power, which is vital for system stability and longevity, especially in demanding workloads or when overclocking.</p>
+          <p>VRMs are made up of several components, including MOSFETs (switches that control the current), chokes (for voltage conversion), capacitors (to smooth the power) and a PWM controller (which manages the power pulses). Together they help prevent voltage fluctuations that could damage the system.</p>
+          <p>An interesting detail is that motherboards often advertise their VRM phases, such as "16+4", where the first number is the power phases for the CPU and the second covers other components such as the RAM. More phases can mean better power distribution, which is particularly useful for enthusiasts who push their systems to the limit.</p>
+          <p>For more details, see explanations of <a href="https://www.velocitymicro.com/blog/what-are-motherboard-vrms/" target="_blank" rel="noopener noreferrer">VRM basics</a> or <a href="https://blog.logicalincrements.com/2019/02/what-are-how-many-motherboard-vrms-power-phases/" target="_blank" rel="noopener noreferrer">phase counts</a>.</p>
+
+          <h4 id="form-factors">Motherboard Form Factors</h4>
+          <p>Mini-ITX, mATX, ATX and E-ATX are just form factors, that is, design standards that differ mainly in their dimensions. Those dimensions allow for a certain number of features a motherboard can offer, such as expansion slots, connectors and space for components. However, the features actually available can vary from model to model, even within the same form factor.</p>
+          <p>The Micro-ATX (mATX) format may be indicated by an "M" in the motherboard's name, right after the chipset (e.g. B550M), and Mini-ITX by an "I" (e.g. B550I).</p>
+          <p>In short, form factors define the dimensions, and therefore the expansion capabilities, of motherboards, but it's crucial to check each model's specifications to make sure it meets your specific needs.</p>
         </article>
 
         <!-- Subsection: Power supplies -->
@@ -404,22 +384,6 @@
           </ul>
         </article>
 
-        <!-- Subsection: Motherboards -->
-        <article class="doc-article">
-          <h3 id="placas-mae">Motherboards</h3>
-
-          <h4 id="vrm">What is a motherboard's VRM?</h4>
-          <p>A motherboard's Voltage Regulator Module (VRM) is essential for managing power delivery. It takes the higher voltage from the power supply (PSU), usually 12 volts, and converts it to the lower, stable voltage the CPU needs, commonly between 0.9 and 1.5 volts. This ensures the CPU and other components receive clean, reliable power, which is vital for system stability and longevity, especially in demanding workloads or when overclocking.</p>
-          <p>VRMs are made up of several components, including MOSFETs (switches that control the current), chokes (for voltage conversion), capacitors (to smooth the power) and a PWM controller (which manages the power pulses). Together they help prevent voltage fluctuations that could damage the system.</p>
-          <p>An interesting detail is that motherboards often advertise their VRM phases, such as "16+4", where the first number is the power phases for the CPU and the second covers other components such as the RAM. More phases can mean better power distribution, which is particularly useful for enthusiasts who push their systems to the limit.</p>
-          <p>For more details, see explanations of <a href="https://www.velocitymicro.com/blog/what-are-motherboard-vrms/" target="_blank" rel="noopener noreferrer">VRM basics</a> or <a href="https://blog.logicalincrements.com/2019/02/what-are-how-many-motherboard-vrms-power-phases/" target="_blank" rel="noopener noreferrer">phase counts</a>.</p>
-
-          <h4 id="form-factors">Motherboard Form Factors</h4>
-          <p>Mini-ITX, mATX, ATX and E-ATX are just form factors, that is, design standards that differ mainly in their dimensions. Those dimensions allow for a certain number of features a motherboard can offer, such as expansion slots, connectors and space for components. However, the features actually available can vary from model to model, even within the same form factor.</p>
-          <p>The Micro-ATX (mATX) format may be indicated by an "M" in the motherboard's name, right after the chipset (e.g. B550M), and Mini-ITX by an "I" (e.g. B550I).</p>
-          <p>In short, form factors define the dimensions, and therefore the expansion capabilities, of motherboards, but it's crucial to check each model's specifications to make sure it meets your specific needs.</p>
-        </article>
-
         <!-- Subsection: Monitors -->
         <article class="doc-article">
           <h3 id="monitores">Monitors</h3>
@@ -434,18 +398,18 @@
       </div>
     </section>
 
-    <!-- ===== SECTION 5: CONNECTIONS AND INSTALLATION ===== -->
+    <!-- ===== SECTION 3: CONNECTIONS AND INSTALLATION ===== -->
     <section id="conexoes" class="doc-section doc-section--alt">
       <div class="section-inner">
         <header class="section-header">
-          <span class="section-num">05</span>
+          <span class="section-num">03</span>
           <h2 class="section-title" id="conexoes-titulo">Connections and Installation</h2>
         </header>
 
         <!-- Subsection: Fan airflow direction -->
         <article class="doc-article">
           <h3 id="fluxo-ar">Fan Airflow Direction</h3>
-          <img src="../img/Air_flow_direction.webp" alt="Air flow direction guide">
+          <img src="../img/Air_flow_direction.webp" alt="Drawing of a fan: air comes in at the front and goes out at the rear. Arrows on the frame show the direction of the air and of the rotation.">
           <p><strong>Important:</strong> The airflow and rotation direction is shown by the arrows on the fan frame. Usually:</p>
           <ul>
             <li><strong>Front:</strong> Air coming in (intake).</li>
@@ -456,12 +420,13 @@
         <!-- Subsection: Case pressure -->
         <article class="doc-article">
           <h3 id="pressao-gabinete">Case Pressure</h3>
-          <p>What determines the internal pressure of a case isn't just the number of fans, but the <strong>total volume of air (CFM)</strong> they move.</p>
+          <p>What determines the internal pressure of a case isn't just the number of fans, but the <strong>total volume of air (CFM)</strong> they move. In the drawings, the front of the case is on the right: <span class="flow-in">blue arrows</span> show air coming in and <span class="flow-out">red arrows</span>, air going out.</p>
 
           <div class="pressure-grid">
             <div class="pressure-card pressure-card--positive">
               <div class="pressure-card__label">01</div>
               <h4 id="pressao-positiva">Positive Pressure</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="Three air intakes at the front and one exhaust at the rear."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 48H142"/><path class="in" d="M150 42l-8 6 8 6"/><path class="flow in" d="M192 66H142"/><path class="in" d="M150 60l-8 6 8 6"/><path class="flow in" d="M192 84H142"/><path class="in" d="M150 78l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/></svg>
               <p><strong>Definition:</strong> Happens when more air comes in than goes out (Intake &gt; Exhaust).</p>
               <p><strong>How it works:</strong> The excess air inside the case is forced out through every gap and unfilled opening.</p>
               <p><strong>Advantage (dust):</strong> It's the best setup for keeping the PC clean, <strong>as long as the intake fans have dust filters</strong>. Since air is always "leaking" out through the gaps, dust can't get in through them.</p>
@@ -471,6 +436,7 @@
             <div class="pressure-card pressure-card--negative">
               <div class="pressure-card__label">02</div>
               <h4 id="pressao-negativa">Negative Pressure</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="One air intake at the front and three exhausts: one at the rear and two on top."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 76H142"/><path class="in" d="M150 70l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/><path class="flow out" d="M84 44V6"/><path class="out" d="M78 14l6-8 6 8"/><path class="flow out" d="M112 44V6"/><path class="out" d="M106 14l6-8 6 8"/></svg>
               <p><strong>Definition:</strong> Happens when more air goes out than comes in (Exhaust &gt; Intake).</p>
               <p><strong>How it works:</strong> A partial vacuum forms inside the case. To balance the pressure, outside air is pulled in through any available opening (PCI slots, panel gaps, etc.).</p>
               <p><strong>Advantage (thermals):</strong> It tends to be very efficient at quickly removing the hot air produced by power-hungry components (such as GPUs), avoiding an internal greenhouse effect.</p>
@@ -480,6 +446,7 @@
             <div class="pressure-card pressure-card--neutral">
               <div class="pressure-card__label">03</div>
               <h4 id="pressao-neutra">Neutral Pressure</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="Two air intakes at the front and two exhausts: one at the rear and one on top."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 54H142"/><path class="in" d="M150 48l-8 6 8 6"/><path class="flow in" d="M192 78H142"/><path class="in" d="M150 72l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/><path class="flow out" d="M98 44V6"/><path class="out" d="M92 14l6-8 6 8"/></svg>
               <p><strong>Definition:</strong> Happens when the intake airflow is exactly equal to the exhaust airflow.</p>
               <p><strong>How it works:</strong> Air passes through the case in a continuous flow without resistance.</p>
               <p><strong>Reality:</strong> It's the theoretical ideal, but very hard to achieve and maintain in practice, since changes in fan speed (RPM) and the physical resistance of components (cables, heatsinks) constantly alter the airflow.</p>
@@ -487,10 +454,25 @@
           </div>
         </article>
 
+        <!-- Subsection: PSU connectors -->
+        <article class="doc-article">
+          <h3 id="conectores-fonte">Power Supply Connectors</h3>
+          <p>The power supply has several connectors:</p>
+          <ul class="plug-grid">
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="6" y="14" width="108" height="24" rx="2"/><path d="M50 14V9h20v5"/><path class="pins pins--small" d="M9 21h102M9 31h102"/></svg><strong>24-pin ATX</strong><span>Main motherboard connector.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="32" y="11" width="28" height="28" rx="2"/><path class="pins" d="M36 19h20M36 31h20"/><rect x="62" y="11" width="28" height="28" rx="2"/><path class="pins" d="M66 19h20M66 31h20"/></svg><strong>4+4-pin CPU</strong><span>Processor.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="32" y="11" width="40" height="28" rx="2"/><path class="pins" d="M36 19h32M36 31h32"/><rect x="74" y="11" width="16" height="28" rx="2"/><path class="pins" d="M78 19h8M78 31h8"/></svg><strong>6+2-pin PCIe</strong><span>Graphics card (GPU).</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M12 14h96v26H12z"/><path d="M20 34V22h80"/><path class="pins pins--thin" d="M24 30h74"/></svg><strong>SATA</strong><span>Fan hubs, SSDs and HDDs.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M22 20l8-8h60l8 8v20H22z"/><g class="holes"><circle cx="37" cy="27" r="5"/><circle cx="52" cy="27" r="5"/><circle cx="68" cy="27" r="5"/><circle cx="83" cy="27" r="5"/></g></svg><strong>Molex connector</strong><span>Cheap coolers.</span></li>
+          </ul>
+          <p>On modular power supplies, SATA and molex cables usually go into the outputs marked SATA/PATA, and the processor and graphics card cables into the ones marked PCIe/CPU.</p>
+          <p class="callout-warning">⚠ <strong>Attention:</strong> Check that your power supply has the connectors needed for all your components.</p>
+        </article>
+
         <!-- Subsection: Front panel -->
         <article class="doc-article">
           <h3 id="painel-frontal">Front Panel Header Connectors</h3>
-          <img src="../img/Front_panel_guide.webp" alt="illustrative guide for the front panel cables">
+          <img src="../img/Front_panel_guide.webp" alt="JFP1 header pinout: Power LED and Power Switch on top; HDD LED and Reset Switch at the bottom.">
           <p>When connecting the case's front panel to the motherboard, you'll find the following connectors on the JFP1 header:</p>
           <ul>
             <li><strong>Power LED</strong> — Power indicator light.</li>
@@ -505,7 +487,7 @@
         <!-- Subsection: RGB and aRGB -->
         <article class="doc-article">
           <h3 id="rgb-argb">RGB and aRGB Connectors</h3>
-          <img src="../img/Fan_and_aRGB_headers.webp" alt="illustrative guide for aRGB and fan headers">
+          <img src="../img/Fan_and_aRGB_headers.webp" alt="Motherboard headers: 3-pin aRGB, 4-pin RGB, and 3-pin and 4-pin fans. Cables with a VDG termination should not be used.">
           <p class="callout-warning">⚠ <strong>IMPORTANT:</strong> Don't use cables with a VDG termination!</p>
           <ul>
             <li><strong>4-pin RGB connectors DO NOT work</strong> when connected to a 3-pin aRGB header.</li>
@@ -514,113 +496,16 @@
           <p>Always check compatibility between the fan/LED strip connector and the motherboard header before connecting.</p>
         </article>
 
-        <!-- Subsection: PSU connectors -->
-        <article class="doc-article">
-          <h3 id="conectores-fonte">Power Supply Connectors</h3>
-          <p>The power supply has several connectors:</p>
-          <ul>
-            <li><strong>ATX 24-PIN:</strong> Main motherboard connector.</li>
-            <li><strong>SATA/PATA connectors:</strong> For fan hubs, molex fans, SSDs/HDDs.</li>
-            <li>
-              <strong>PCIe/CPU connectors:</strong>
-              <ul>
-                <li>GPU: "6+2" connector</li>
-                <li>CPU: "4+4" connector</li>
-              </ul>
-            </li>
-            <li><strong>Molex connector</strong> — For cheap coolers.</li>
-          </ul>
-          <p class="callout-warning">⚠ <strong>Attention:</strong> Check that your power supply has the connectors needed for all your components.</p>
-        </article>
-
       </div>
     </section>
 
-    <!-- ===== SECTION 6: OPERATING SYSTEM ===== -->
+    <!-- ===== SECTION 4: OPERATING SYSTEM AND BIOS ===== -->
     <section id="sistema" class="doc-section">
       <div class="section-inner">
         <header class="section-header">
-          <span class="section-num">06</span>
-          <h2 class="section-title" id="sistema-titulo">Operating System, Drivers and BIOS</h2>
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="sistema-titulo">Operating System and BIOS</h2>
         </header>
-
-        <!-- Subsection: How to install Windows -->
-        <article class="doc-article">
-          <h3 id="instalar-windows">How to install or reinstall Windows with Rufus</h3>
-          <p>Reinstalling Windows can quickly fix many problems, such as malware and driver issues. This guide does a clean install of Windows 11 with Rufus, a free program that turns a USB drive into a Windows installer.</p>
-          <p class="callout-warning">⚠ <strong>Attention:</strong> Rufus erases everything on the USB drive, and a clean install erases your files, programs and settings. Back up before you start and, if you use BitLocker, save your recovery key.</p>
-
-          <h4 id="prerequisitos-windows">You will need:</h4>
-          <ul>
-            <li>A USB drive of 16 GB or more. The Windows 11 image is between 7 and 8 GB and may not fit on an 8 GB drive.</li>
-            <li>A working Windows computer.</li>
-            <li><a href="https://rufus.ie/en/" target="_blank" rel="noopener noreferrer">Rufus</a>, downloaded from the official website.</li>
-            <li>The Windows 11 image (ISO), downloaded from <a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Microsoft's website</a>, in the "Download Windows 11 Disk Image (ISO) for x64 devices" section.</li>
-          </ul>
-
-          <h4 id="passos-windows">1. Create the installation USB drive</h4>
-          <ol>
-            <li>Plug in the USB drive and open Rufus.</li>
-            <li>Under <strong>Device</strong>, check that the right USB drive is selected.</li>
-            <li>Under <strong>Boot selection</strong>, click <strong>SELECT</strong> and choose the Windows 11 ISO.</li>
-            <li>Under <strong>Image option</strong>, keep "Standard Windows installation".</li>
-            <li>Under <strong>Partition scheme</strong>, use "GPT" and, under <strong>Target system</strong>, "UEFI (non CSM)". Leave everything else as it is.</li>
-            <li>
-              Click <strong>START</strong>. Rufus asks whether you want to customize the installation. For a regular install, leave everything unticked. The options that raise the most questions are:
-              <ul>
-                <li><strong>Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0:</strong> Only for PCs that don't meet the Windows 11 requirements. Microsoft <a href="https://support.microsoft.com/en-us/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">doesn't recommend it</a> and doesn't guarantee updates on those PCs.</li>
-                <li><strong>Remove requirement for an online Microsoft account:</strong> Lets you use Windows with a local account.</li>
-                <li><strong>SILENTLY erase disk and install:</strong> Don't tick this. It erases the first disk it finds without asking for confirmation.</li>
-              </ul>
-            </li>
-            <li>Click <strong>OK</strong>, confirm the warning that the USB drive will be erased and wait for it to finish.</li>
-            <li>Optional: copy the network driver (Wi-Fi or Ethernet) from your motherboard manufacturer's website to the USB drive. It helps if Windows doesn't detect the internet connection, which is common with recent motherboards.</li>
-          </ol>
-
-          <h4 id="instalar-pelo-pendrive">2. Install Windows</h4>
-          <ol>
-            <li>Plug the USB drive into the PC that will get Windows and turn it on.</li>
-            <li>As soon as the PC turns on, press the boot menu key repeatedly and choose the USB drive. It's usually F8 (ASUS), F11 (MSI and ASRock) or F12 (Gigabyte). If that doesn't work, check your motherboard's manual.</li>
-            <li>Choose the language and keyboard.</li>
-            <li>Select "Install Windows 11" and tick the box confirming that everything will be deleted.</li>
-            <li>If the installer asks for a product key and Windows was already activated on this PC, click "I don't have a product key" and choose the same edition as before (Home or Pro, for example).</li>
-            <li>
-              When choosing where to install, delete the partitions on the disk that will get Windows, select the unallocated space and continue.
-              <p class="callout-warning">⚠ <strong>Attention:</strong> If there is more than one disk, check the size of each one before deleting any partition. If in doubt, turn off the PC and disconnect the other disks.</p>
-            </li>
-            <li>Click "Install". The PC will restart a few times. If the installer's first screen appears again, remove the USB drive and restart.</li>
-          </ol>
-
-          <h4 id="depois-de-instalar-windows">3. After installing</h4>
-          <ul>
-            <li><strong>Updates:</strong> Open Windows Update and install everything available.</li>
-            <li><strong>Drivers:</strong> Download the graphics card and motherboard drivers from the manufacturers' websites.</li>
-            <li><strong>Activation:</strong> Check under Settings &gt; System &gt; Activation. If the PC already had a digital license for the same edition, Windows usually reactivates by itself once it's online. If you replaced the motherboard, you may need to activate it again.</li>
-          </ul>
-        </article>
-
-        <!-- Subsection: DDU -->
-        <article class="doc-article">
-          <h3 id="ddu">Display Driver Uninstaller (DDU)</h3>
-          <p>DDU lets you completely uninstall GPU and audio drivers, going beyond what the official tools can do. This helps a lot when troubleshooting.</p>
-          <h4 id="como-usar-ddu">How to use it:</h4>
-          <ol>
-            <li>Download DDU from <a href="https://www.guru3d.com/download/display-driver-uninstaller-download/" target="_blank" rel="noopener noreferrer">Guru3D</a>. Scroll to the bottom of the page and pick a download mirror near you. <strong>Don't run DDU yet.</strong></li>
-            <li>Download the latest driver for your GPU from the Nvidia, AMD or Intel website.</li>
-            <li>
-              Start Windows in <strong>Safe Mode</strong>:
-              <ul>
-                <li>Open the Start menu and click the Power option.</li>
-                <li>Click Restart while holding the Shift key (and keep holding it).</li>
-                <li>You should reach a blue screen with several options.</li>
-              </ul>
-            </li>
-            <li>Click: <strong>Troubleshoot &gt; Advanced options &gt; Startup Settings &gt; Restart.</strong> Press <strong>4</strong> to start in Safe Mode.</li>
-            <li><strong>It's recommended to disconnect the PC from the internet.</strong> When you finish with DDU and restart, Windows Update will look for a new display driver, which can cause conflicts. Unplugging the network cable or disconnecting from Wi-Fi solves this. Just reconnect after installing the driver.</li>
-            <li>While in Safe Mode, run DDU and click <strong>Clean and restart</strong>.</li>
-            <li>Install the driver you downloaded earlier.</li>
-          </ol>
-        </article>
 
         <!-- Subsection: BIOS -->
         <article class="doc-article">
@@ -643,21 +528,161 @@
           </div>
         </article>
 
+        <!-- Subsection: How to install Windows -->
+        <article class="doc-article">
+          <h3 id="instalar-windows">How to install or reinstall Windows with Rufus</h3>
+          <p>Reinstalling Windows can quickly fix many problems, such as malware and driver issues. This guide does a clean install of Windows 11 with Rufus, a free program that turns a USB drive into a Windows installer.</p>
+          <p class="callout-warning">⚠ <strong>Attention:</strong> Rufus erases everything on the USB drive, and a clean install erases your files, programs and settings. Back up before you start and, if you use BitLocker, save your recovery key.</p>
+
+          <h4 id="prerequisitos-windows">You will need:</h4>
+          <ul>
+            <li>A USB drive of 16 GB or more. The Windows 11 image is between 7 and 8 GB and may not fit on an 8 GB drive.</li>
+            <li>A working Windows computer.</li>
+            <li>A phone or another device with this guide open, because the PC won't have it during the installation.</li>
+            <li><a href="https://rufus.ie/en/" target="_blank" rel="noopener noreferrer">Rufus</a>, downloaded from the official website.</li>
+            <li>The Windows 11 image (ISO), downloaded from <a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener noreferrer">Microsoft's website</a>, in the "Download Windows 11 Disk Image (ISO) for x64 devices" section.</li>
+          </ul>
+
+          <h4 id="passos-windows">1. Create the installation USB drive</h4>
+          <ol class="steps">
+            <li>Plug in the USB drive and open Rufus.</li>
+            <li>Under <strong>Device</strong>, check that the right USB drive is selected.</li>
+            <li>Under <strong>Boot selection</strong>, click <strong>SELECT</strong> and choose the Windows 11 ISO.</li>
+            <li>Under <strong>Image option</strong>, keep "Standard Windows installation".</li>
+            <li>Under <strong>Partition scheme</strong>, use "GPT" and, under <strong>Target system</strong>, "UEFI (non CSM)". Leave everything else as it is.</li>
+            <li>
+              Click <strong>START</strong>. Rufus asks whether you want to customize the installation. For a regular install, leave everything unticked. The options that raise the most questions are:
+              <ul>
+                <li><strong>Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0:</strong> Only for PCs that don't meet the Windows 11 requirements. Microsoft <a href="https://support.microsoft.com/en-us/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">doesn't recommend it</a> and doesn't guarantee updates on those PCs.</li>
+                <li><strong>Remove requirement for an online Microsoft account:</strong> Lets you use Windows with a local account.</li>
+                <li><strong>SILENTLY erase disk and install:</strong> Don't tick this. It erases the first disk it finds without asking for confirmation.</li>
+              </ul>
+            </li>
+            <li>Click <strong>OK</strong>, confirm the warning that the USB drive will be erased and wait for it to finish.</li>
+            <li>Optional: copy the network driver (Wi-Fi or Ethernet) from your motherboard manufacturer's website to the USB drive. It helps if Windows doesn't detect the internet connection, which is common with recent motherboards.</li>
+          </ol>
+
+          <h4 id="instalar-pelo-pendrive">2. Install Windows</h4>
+          <ol class="steps">
+            <li>Plug the USB drive into the PC that will get Windows and turn it on.</li>
+            <li>As soon as the PC turns on, press the boot menu key repeatedly and choose the USB drive. It's usually F8 (ASUS), F11 (MSI and ASRock) or F12 (Gigabyte). If that doesn't work, check your motherboard's manual.</li>
+            <li>Choose the language and keyboard.</li>
+            <li>Select "Install Windows 11" and tick the box confirming that everything will be deleted.</li>
+            <li>If the installer asks for a product key and Windows was already activated on this PC, click "I don't have a product key" and choose the same edition as before (Home or Pro, for example).</li>
+            <li>
+              When choosing where to install, delete the partitions on the disk that will get Windows, select the unallocated space and continue.
+              <p class="callout-warning">⚠ <strong>Attention:</strong> If there is more than one disk, check the size of each one before deleting any partition. If in doubt, turn off the PC and disconnect the other disks.</p>
+            </li>
+            <li>Click "Install". The PC will restart a few times. If the installer's first screen appears again, remove the USB drive and restart.</li>
+          </ol>
+
+          <h4 id="depois-de-instalar-windows">3. After installing</h4>
+          <ul>
+            <li><strong>Updates:</strong> Open Windows Update and install everything available.</li>
+            <li><strong>Drivers:</strong> Download the graphics card and motherboard drivers from the manufacturers' websites.</li>
+            <li><strong>Activation:</strong> Check under Settings &gt; System &gt; Activation. If the PC already had a digital license for the same edition, Windows usually reactivates by itself once it's online. If you replaced the motherboard, you may need to activate it again.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5: TROUBLESHOOTING AND SUPPORT ===== -->
+    <section id="problemas" class="doc-section doc-section--alt">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="problemas-titulo">Troubleshooting and Support</h2>
+        </header>
+
         <!-- Subsection: Windows integrity checks -->
         <article class="doc-article">
           <h3 id="verificacoes-integridade">Windows Integrity Checks</h3>
           <p>Windows has two main integrity checks to make sure the files for Windows itself are in a stable state. On top of those, <code>chkdsk</code> checks the disk itself.</p>
 
-          <h4 id="sfc-scannow"><code>sfc /scannow</code></h4>
+          <h4 id="sfc-scannow">Windows files (SFC)</h4>
+          <div class="command"><code>sfc /scannow</code></div>
           <p>Runs a System File Check to see if the Windows files, including DLLs, have any issues. If it finds any problems, it will attempt to fix them, but may not always succeed.</p>
 
-          <h4 id="dism"><code>DISM /Online /Cleanup-Image /ScanHealth</code> and <code>DISM /Online /Cleanup-Image /RestoreHealth</code></h4>
+          <h4 id="dism">System image (DISM)</h4>
+          <div class="command"><code>DISM /Online /Cleanup-Image /ScanHealth</code></div>
+          <div class="command"><code>DISM /Online /Cleanup-Image /RestoreHealth</code></div>
           <p>The DISM commands are another health check for Windows, acting as a second opinion to find further problems. <code>/ScanHealth</code> scans the Windows system image for corruption, and <code>/RestoreHealth</code> tries to repair it using files downloaded from Windows Update.</p>
 
-          <h4 id="chkdsk"><code>chkdsk C: /f /r</code></h4>
+          <h4 id="chkdsk">Disk (chkdsk)</h4>
+          <div class="command"><code>chkdsk C: /f /r</code></div>
           <p>The chkdsk command checks the selected disk, in this case <code>C:</code>. <code>/f</code> attempts to fix the errors it finds, and <code>/r</code> locates bad sectors and tries to recover readable information. Because <code>C:</code> is in use, Windows will schedule the check for the next restart.</p>
 
           <p class="callout-warning">⚠ <strong>Important:</strong> All three scans need to be run from either an admin Command Prompt or the recovery environment's Command Prompt.</p>
+        </article>
+
+        <!-- Subsection: DDU -->
+        <article class="doc-article">
+          <h3 id="ddu">Display Driver Uninstaller (DDU)</h3>
+          <p>DDU lets you completely uninstall GPU and audio drivers, going beyond what the official tools can do. This helps a lot when troubleshooting.</p>
+          <h4 id="como-usar-ddu">How to use it:</h4>
+          <ol class="steps">
+            <li>Download DDU from <a href="https://www.guru3d.com/download/display-driver-uninstaller-download/" target="_blank" rel="noopener noreferrer">Guru3D</a>. Scroll to the bottom of the page and pick a download mirror near you. <strong>Don't run DDU yet.</strong></li>
+            <li>Download the latest driver for your GPU from the Nvidia, AMD or Intel website.</li>
+            <li>
+              Start Windows in <strong>Safe Mode</strong>:
+              <ul>
+                <li>Open the Start menu and click the Power option.</li>
+                <li>Click Restart while holding the Shift key (and keep holding it).</li>
+                <li>You should reach a blue screen with several options.</li>
+              </ul>
+            </li>
+            <li>Click: <strong>Troubleshoot &gt; Advanced options &gt; Startup Settings &gt; Restart.</strong> Press <strong>4</strong> to start in Safe Mode.</li>
+            <li><strong>It's recommended to disconnect the PC from the internet.</strong> When you finish with DDU and restart, Windows Update will look for a new display driver, which can cause conflicts. Unplugging the network cable or disconnecting from Wi-Fi solves this. Just reconnect after installing the driver.</li>
+            <li>While in Safe Mode, run DDU and click <strong>Clean and restart</strong>.</li>
+            <li>Install the driver you downloaded earlier.</li>
+          </ol>
+        </article>
+
+        <!-- Subsection: Asking better questions -->
+        <article id="comunicacao" class="doc-article">
+          <span id="comunicacao-titulo"></span>
+          <h3 id="nao-peca-para-perguntar">Don't Ask to Ask, Just Ask</h3>
+          <p>In chat rooms (such as forums or programming channels), many people start with something like:</p>
+          <blockquote>"Does anyone here know Java?"</blockquote>
+
+          <h4 id="pergunta-ruim">Why is this kind of question bad?</h4>
+          <ul>
+            <li>It asks for more than it seems to: you are asking someone to take on responsibility and make themselves available to solve a problem, even though that problem may not be well defined.</li>
+            <li>It can make people who do know the answer stay quiet, out of insecurity or because they feel put on the spot.</li>
+            <li>At worst, it looks lazy: it's like saying "I can't be bothered to describe the problem properly, just tell me if someone can help me".</li>
+          </ul>
+
+          <h4 id="solucao-forum">Solution</h4>
+          <p>Don't ask permission to ask your question, just ask it directly and clearly. Describe the problem objectively. This increases the chances that someone who is genuinely interested will take the time to help.</p>
+
+          <div class="example-compare">
+            <div class="example-bad">
+              <span class="example-label">❌ Avoid</span>
+              <p>"Anyone here who knows Java?"</p>
+            </div>
+            <div class="example-good">
+              <span class="example-label">✅ Prefer</span>
+              <p>"How do I [describe the specific problem] in Java? Here are the details and what I've already tried: [other relevant information]."</p>
+            </div>
+          </div>
+
+          <p><strong>Source:</strong> <a href="https://dontasktoask.com/" target="_blank" rel="noopener noreferrer">Don't ask to ask, just ask</a></p>
+        </article>
+
+        <!-- Subsection: Technical support -->
+        <article class="doc-article">
+          <h3 id="suporte-tecnico">How to get better technical support?</h3>
+          <p>When asking for help, it's crucial to give details about your problem. Include all of this information in a <strong>SINGLE</strong> message. People who are helping are more likely to respond when they have details to look at.</p>
+          <p>Examples of details include:</p>
+          <ul>
+            <li>The specific item you're having trouble with and everything you've already tried to fix it.</li>
+            <li>If it's a PC, list all the components and the operating system (with its version).</li>
+            <li>How long the problem has been happening or how many times it has occurred.</li>
+            <li>If there are error codes or messages, list them all.</li>
+            <li>If it's a network or internet problem, list the equipment you're using.</li>
+            <li>If it's a Blue Screen of Death (BSOD) or a Windows crash, list all the error codes, any overclock, XMP/DOCP settings and any recent changes to the system.</li>
+          </ul>
         </article>
 
       </div>

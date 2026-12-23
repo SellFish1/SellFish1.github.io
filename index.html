@@ -2,8 +2,8 @@
 <!--
   index.html — Guia de Montagem de PC
   Purpose   : Semantic markup for the PC building guide website.
-  Sections  : Header/Nav | Planejamento | Gargalos | Componentes |
-              Conexões | Sistema Operacional | Comunicação | Footer
+  Sections  : Header/Nav | Planejamento | Componentes | Conexões |
+              Sistema Operacional | Problemas e Suporte | Footer
 -->
 <html lang="pt-BR">
 <head>
@@ -95,12 +95,11 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
         <ul class="nav-list">
-          <li><a href="#comunicacao" class="nav-link"><span class="nav-num">01.</span> Fóruns</a></li>
-          <li><a href="#planejamento" class="nav-link"><span class="nav-num">02.</span> Planejamento</a></li>
-          <li><a href="#gargalos" class="nav-link"><span class="nav-num">03.</span> Gargalos</a></li>
-          <li><a href="#componentes" class="nav-link"><span class="nav-num">04.</span> Componentes</a></li>
-          <li><a href="#conexoes" class="nav-link"><span class="nav-num">05.</span> Conexões</a></li>
-          <li><a href="#sistema" class="nav-link"><span class="nav-num">06.</span> Sistema</a></li>
+          <li><a href="#planejamento" class="nav-link"><span class="nav-num">01.</span> Planejamento</a></li>
+          <li><a href="#componentes" class="nav-link"><span class="nav-num">02.</span> Componentes</a></li>
+          <li><a href="#conexoes" class="nav-link"><span class="nav-num">03.</span> Conexões</a></li>
+          <li><a href="#sistema" class="nav-link"><span class="nav-num">04.</span> Sistema</a></li>
+          <li><a href="#problemas" class="nav-link"><span class="nav-num">05.</span> Problemas</a></li>
         </ul>
       </nav>
     </div>
@@ -115,17 +114,47 @@
         <span class="hero-accent">Montagem de PC</span>
       </h1>
       <p class="hero-sub">Planejamento, componentes, instalação e comunicação — tudo que você precisa saber antes de montar sua máquina.</p>
-      <div class="hero-index">
-        <span class="index-label">ÍNDICE</span>
-        <ol class="index-list">
-          <li><a href="#comunicacao">Comunicação Efetiva em Fóruns</a></li>
-          <li><a href="#planejamento">Planejamento e Compra</a></li>
-          <li><a href="#gargalos">Entendendo Gargalos e Sistemas Dinâmicos</a></li>
-          <li><a href="#componentes">Escolha de Componentes</a></li>
-          <li><a href="#conexoes">Conexões e Instalação</a></li>
-          <li><a href="#sistema">Sistema Operacional e Drivers</a></li>
-        </ol>
-      </div>
+      <p class="index-label" id="goals-label">O QUE VOCÊ QUER FAZER?</p>
+      <nav class="goal-grid" aria-labelledby="goals-label">
+        <div class="goal-card">
+          <a class="goal-title" href="#planejamento">Escolher as peças</a>
+          <ul>
+            <li><a href="#componentes-vs-premontado">Montar ou comprar pronto?</a></li>
+            <li><a href="#info-configuracao">Pedir uma recomendação</a></li>
+            <li><a href="#gargalos-titulo">Entender gargalos</a></li>
+            <li><a href="#placas-mae">Escolher a placa-mãe</a></li>
+            <li><a href="#fontes-alimentacao">Escolher a fonte</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#conexoes">Montar o PC</a>
+          <ul>
+            <li><a href="#fluxo-ar">Posicionar as ventoinhas</a></li>
+            <li><a href="#pressao-gabinete">Equilibrar o fluxo de ar</a></li>
+            <li><a href="#conectores-fonte">Ligar os cabos da fonte</a></li>
+            <li><a href="#painel-frontal">Ligar o painel frontal</a></li>
+            <li><a href="#rgb-argb">Ligar RGB e ventoinhas</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#sistema">Instalar o Windows</a>
+          <ul>
+            <li><a href="#atualizar-bios">Preciso atualizar a BIOS?</a></li>
+            <li><a href="#passos-windows">Criar o pendrive</a></li>
+            <li><a href="#instalar-pelo-pendrive">Instalar pelo pendrive</a></li>
+            <li><a href="#depois-de-instalar-windows">O que fazer depois</a></li>
+          </ul>
+        </div>
+        <div class="goal-card">
+          <a class="goal-title" href="#problemas">Resolver um problema</a>
+          <ul>
+            <li><a href="#verificacoes-integridade">Verificar o Windows e o disco</a></li>
+            <li><a href="#ddu">Limpar o driver de vídeo</a></li>
+            <li><a href="#instalar-windows">Reinstalar o Windows</a></li>
+            <li><a href="#suporte-tecnico">Pedir ajuda em um fórum</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
     <div class="hero-decoration" aria-hidden="true">
       <div class="deco-grid"></div>
@@ -134,111 +163,13 @@
 
   <main id="main-content">
 
-    <!-- ===== SECTION 1: COMUNICAÇÃO EM FÓRUNS ===== -->
-    <section id="comunicacao" class="doc-section doc-section--alt">
+    <!-- ===== SECTION 1: PLANEJAMENTO E COMPRA ===== -->
+    <section id="planejamento" class="doc-section doc-section--alt">
       <div class="section-inner">
         <header class="section-header">
           <span class="section-num">01</span>
-          <h2 class="section-title" id="comunicacao-titulo">Comunicação Efetiva em Fóruns</h2>
-        </header>
-
-        <!-- Subsection: Como fazer perguntas melhores -->
-        <article class="doc-article">
-          <h3 id="nao-peca-para-perguntar">Não Peça Para Perguntar, Apenas Pergunte</h3>
-          <p>Em salas de bate-papo (como fóruns ou canais de programação), muita gente começa com algo do tipo:</p>
-          <blockquote>"Alguém entende de Java por aí?"</blockquote>
-
-          <h4 id="pergunta-ruim">Por que esse tipo de pergunta é ruim?</h4>
-          <ul>
-            <li>Está pedindo mais do que aparenta: você solicita que alguém assuma responsabilidade e disponibilidade para resolver um problema, mesmo que esse problema possa não estar bem especificado.</li>
-            <li>Pode fazer com que pessoas, mesmo que saibam a resposta, não respondam por insegurança ou porque se sentem pressionadas.</li>
-            <li>Na pior das hipóteses, parece preguiça: é como dizer "não me dou ao trabalho de formular o problema direito, só me diga se alguém pode me ajudar".</li>
-          </ul>
-
-          <h4 id="solucao-forum">Solução</h4>
-          <p>Não peça permissão para fazer sua pergunta, simplesmente faça-a de forma direta e clara. Descreva o problema de forma objetiva. Isso aumenta as chances de alguém realmente interessado dedicar um tempo para ajudar.</p>
-
-          <div class="example-compare">
-            <div class="example-bad">
-              <span class="example-label">❌ Evite</span>
-              <p>"Alguém aí que conhece de Java?"</p>
-            </div>
-            <div class="example-good">
-              <span class="example-label">✅ Prefira</span>
-              <p>"Como faço [descrever problema específico] com Java? Aqui estão os detalhes que já tentei: [outras informações relevantes]."</p>
-            </div>
-          </div>
-
-          <p><strong>Fonte:</strong> <a href="https://dontasktoask.com/pt-br/" target="_blank" rel="noopener noreferrer">Não peça para perguntar, apenas pergunte</a></p>
-        </article>
-
-      <!-- Subsection: Suporte técnico -->
-        <article class="doc-article">
-          <h3 id="suporte-tecnico">Como obter melhor suporte técnico?</h3>
-          <p>Ao pedir ajuda, é crucial fornecer detalhes sobre o seu problema. Inclua todas essas informações em uma <strong>ÚNICA</strong> mensagem. Pois Aqueles que estão ajudando têm mais chances de responder quando possuem detalhes para analisar.</p>
-          <p>Exemplos de detalhes incluem:</p>
-          <ul>
-            <li>O item específico com o qual você está tendo problemas e tudo o que já tentou para resolvê-lo.</li>
-            <li>Se for um PC, liste todos os componentes e o sistema operacional (com sua versão).</li>
-            <li>Há quanto tempo o problema ocorre ou quantas vezes já aconteceu.</li>
-            <li>Se houver códigos ou mensagens de erro, liste todos.</li>
-            <li>Se for um problema de rede ou internet, informe os equipamentos que você está usando.</li>
-            <li>Se for uma Tela Azul da Morte (BSOD) ou falha no Windows, liste todos os códigos de erro, qualquer overclock, configurações de XMP/DOCP e quaisquer alterações recentes no sistema.</li>
-          </ul>
-        </article>     
-
-      </div>
-    </section>
-
-    <!-- ===== SECTION 2: PLANEJAMENTO E COMPRA ===== -->
-    <section id="planejamento" class="doc-section">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">02</span>
           <h2 class="section-title" id="planejamento-titulo">Planejamento e Compra</h2>
         </header>
-
-        <!-- Subsection: Informações para recomendação -->
-        <article class="doc-article">
-          <h3 id="info-configuracao">Quais informações devo fornecer para receber recomendações de configuração?</h3>
-          <p>Para obter recomendações personalizadas e eficientes, é importante incluir os seguintes detalhes ao fazer sua solicitação:</p>
-          <ul>
-            <li><strong>Data prevista para compra</strong> — Informe quando planeja adquirir o sistema.</li>
-            <li><strong>Orçamento</strong> — Especifique o valor disponível, mencionando a moeda e o país (especialmente se considerar compras internacionais).</li>
-            <li><strong>Finalidade do sistema</strong> — Descreva o uso principal, como jogos, edição de vídeo, modelagem 3D, etc.</li>
-            <li><strong>Exigências técnicas</strong> — Forneça detalhes específicos, como os jogos ou softwares que pretende usar, o nível de desempenho desejado (ex.: configurações gráficas e FPS médio).</li>
-            <li><strong>Periféricos e conectividade</strong> — Caso precise de monitores, teclado, mouse, ou conectividade Wi-Fi/Bluetooth, inclua essas informações, especificando resolução e taxa de atualização desejadas.</li>
-            <li><strong>Estilo e preferências estéticas</strong> — Se tiver preferências visuais, como iluminação RGB, cores específicas (preto, branco, etc.), ou um tema específico, mencione também.</li>
-          </ul>
-          <p>Essas informações ajudarão a criar uma configuração mais adequada às suas necessidades e expectativas.</p>
-        </article>
-
-        <!-- Subsection: Por que não planejar antecipadamente -->
-        <article class="doc-article">
-          <h3 id="nao-planejar-lista">Por que não é recomendado planejar uma lista antecipadamente?</h3>
-          <p>Existem seis razões principais para evitar esse planejamento:</p>
-          <ol>
-            <li><strong>Variação de preços</strong> — Os preços dos itens mudam constantemente.</li>
-            <li><strong>Queda de preços de concorrentes</strong> — Alternativas mais baratas ou melhores podem surgir, tornando sua lista menos eficiente.</li>
-            <li><strong>Disponibilidade instável</strong> — Produtos podem sair de estoque ou serem descontinuados.</li>
-            <li><strong>Lançamento de novos produtos</strong> — Opções mais avançadas podem se tornar disponíveis.</li>
-            <li><strong>Viés de confirmação e falácia do custo irrecuperável</strong> — Você pode se apegar à sua primeira lista mesmo que existam escolhas superiores.</li>
-            <li><strong>Esforço desnecessário</strong> — Após várias alterações, você provavelmente chegará à mesma lista final, então se poupe o esforço.</li>
-          </ol>
-        </article>
-
-        <!-- Subsection: Por que não comprar ao longo do tempo -->
-        <article class="doc-article">
-          <h3 id="nao-comprar-ao-longo">Por que não comprar peças ao longo do tempo?</h3>
-          <p>Há cinco razões para evitar essa abordagem:</p>
-          <ol>
-            <li><strong>Lista desatualizada</strong> — Com mudanças de estoque e preços, será necessário revisar a lista constantemente.</li>
-            <li><strong>Obsolescência</strong> — Ao final da compra, os primeiros componentes adquiridos já podem estar defasados.</li>
-            <li><strong>Problemas com devoluções</strong> — Prazos de garantia e RMA podem não se sobrepor, dificultando trocas de peças defeituosas.</li>
-            <li><strong>Ineficácia</strong> — Um PC só funciona quando todas as peças necessárias estão disponíveis. Comprar aos poucos não traz benefícios práticos.</li>
-            <li><strong>Melhor custo-benefício</strong> — Criar e comprar a lista de uma só vez no final do período de pesquisa garantirá uma configuração mais eficiente.</li>
-          </ol>
-        </article>
 
         <!-- Subsection: Componentes separados vs. pré-montados -->
         <article class="doc-article">
@@ -305,67 +236,32 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- ===== SECTION 3: GARGALOS ===== -->
-    <section id="gargalos" class="doc-section doc-section--alt">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">03</span>
-          <h2 class="section-title" id="gargalos-titulo">Entendendo Gargalos</h2>
-        </header>
-
+        <!-- Subsection: Por que não planejar antecipadamente -->
         <article class="doc-article">
-          <div class="gargalo-grid">
-
-            <div class="gargalo-item">
-              <h3 id="sistemas-dinamicos">Sistemas dinâmicos</h3>
-              <p>O computador é um sistema paralelo e interdependente. A carga de trabalho muda constantemente. Em jogos, por exemplo, ora a CPU é mais exigida, ora a GPU.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="medicoes-falhas">Medições simplificadas são falhas</h3>
-              <p>Dizer que "a CPU limita a GPU em 15%" ignora a natureza variável e multidimensional do sistema.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="dependencia-contexto">Dependência do contexto e da arquitetura</h3>
-              <p>Cada jogo e arquitetura de hardware usa os recursos de modo diferente. Diferentes configurações gráficas, resoluções, entre outros, influenciam qual será o gargalo. CPUs e GPUs modernas têm múltiplas unidades e comportamentos variáveis, tornando o "gargalo" algo fluido.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="baixa-previsibilidade">Baixa previsibilidade</h3>
-              <p>Mesmo medições precisas perdem validade com atualizações, novos jogos e mudanças tecnológicas.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="visao-pragmatica">Visão pragmática</h3>
-              <p>Um componente mais potente raramente é desperdício — ele melhora a eficiência geral, dá margem para o futuro e aumenta a estabilidade.</p>
-            </div>
-
-            <div class="gargalo-item">
-              <h3 id="engenharia-sistemas">Engenharia de sistemas</h3>
-              <p>Sistemas são projetados com folga e sinergia, não para uso total o tempo todo. Capacidade ociosa é reserva operacional, não desperdício.</p>
-            </div>
-
-          </div>
-
-          <div class="conclusion-block">
-            <p><strong>Conclusão:</strong> O conceito tradicional de gargalo é uma simplificação excessiva. O ideal é buscar equilíbrio e flexibilidade entre componentes, em vez de se guiar por métricas lineares de "limitação". Por exemplo, verifique o máximo de FPS que a CPU consegue processar em determinado jogo e analise se isso é suficiente para seu uso, buscando quanto de FPS sua GPU produz. No entanto, mesmo que a CPU limite um pouco (deixando a GPU ociosa), volte ao ponto de "Engenharia de Sistemas" para entender por que isso não necessariamente é prejudicial à sua experiência. E tenha em mente que essa medição será limitada e específica ao seu caso.</p>
-          </div>
+          <h3 id="nao-planejar-lista">Por que não é recomendado planejar uma lista antecipadamente?</h3>
+          <p>Existem seis razões principais para evitar esse planejamento:</p>
+          <ol>
+            <li><strong>Variação de preços</strong> — Os preços dos itens mudam constantemente.</li>
+            <li><strong>Queda de preços de concorrentes</strong> — Alternativas mais baratas ou melhores podem surgir, tornando sua lista menos eficiente.</li>
+            <li><strong>Disponibilidade instável</strong> — Produtos podem sair de estoque ou serem descontinuados.</li>
+            <li><strong>Lançamento de novos produtos</strong> — Opções mais avançadas podem se tornar disponíveis.</li>
+            <li><strong>Viés de confirmação e falácia do custo irrecuperável</strong> — Você pode se apegar à sua primeira lista mesmo que existam escolhas superiores.</li>
+            <li><strong>Esforço desnecessário</strong> — Após várias alterações, você provavelmente chegará à mesma lista final, então se poupe o esforço.</li>
+          </ol>
         </article>
 
-      </div>
-    </section>
-
-    <!-- ===== SECTION 4: COMPONENTES ===== -->
-    <section id="componentes" class="doc-section">
-      <div class="section-inner">
-        <header class="section-header">
-          <span class="section-num">04</span>
-          <h2 class="section-title" id="componentes-titulo">Escolha de Componentes</h2>
-        </header>
+        <!-- Subsection: Por que não comprar ao longo do tempo -->
+        <article class="doc-article">
+          <h3 id="nao-comprar-ao-longo">Por que não comprar peças ao longo do tempo?</h3>
+          <p>Há cinco razões para evitar essa abordagem:</p>
+          <ol>
+            <li><strong>Lista desatualizada</strong> — Com mudanças de estoque e preços, será necessário revisar a lista constantemente.</li>
+            <li><strong>Obsolescência</strong> — Ao final da compra, os primeiros componentes adquiridos já podem estar defasados.</li>
+            <li><strong>Problemas com devoluções</strong> — Prazos de garantia e RMA podem não se sobrepor, dificultando trocas de peças defeituosas.</li>
+            <li><strong>Ineficácia</strong> — Um PC só funciona quando todas as peças necessárias estão disponíveis. Comprar aos poucos não traz benefícios práticos.</li>
+            <li><strong>Melhor custo-benefício</strong> — Criar e comprar a lista de uma só vez no final do período de pesquisa garantirá uma configuração mais eficiente.</li>
+          </ol>
+        </article>
 
         <!-- Subsection: Por que não comprar pela marca -->
         <article class="doc-article">
@@ -381,6 +277,90 @@
           <div class="conclusion-block">
             <p>No fundo, o ideal é <strong>comparar especificações, custo-benefício, avaliações e necessidades pessoais</strong>, e só então considerar a marca como <em>um</em> dos fatores — não o único.</p>
           </div>
+        </article>
+
+        <!-- Subsection: Informações para recomendação -->
+        <article class="doc-article">
+          <h3 id="info-configuracao">Quais informações devo fornecer para receber recomendações de configuração?</h3>
+          <p>Para obter recomendações personalizadas e eficientes, é importante incluir os seguintes detalhes ao fazer sua solicitação:</p>
+          <ul>
+            <li><strong>Data prevista para compra</strong> — Informe quando planeja adquirir o sistema.</li>
+            <li><strong>Orçamento</strong> — Especifique o valor disponível, mencionando a moeda e o país (especialmente se considerar compras internacionais).</li>
+            <li><strong>Finalidade do sistema</strong> — Descreva o uso principal, como jogos, edição de vídeo, modelagem 3D, etc.</li>
+            <li><strong>Exigências técnicas</strong> — Forneça detalhes específicos, como os jogos ou softwares que pretende usar, o nível de desempenho desejado (ex.: configurações gráficas e FPS médio).</li>
+            <li><strong>Periféricos e conectividade</strong> — Caso precise de monitores, teclado, mouse, ou conectividade Wi-Fi/Bluetooth, inclua essas informações, especificando resolução e taxa de atualização desejadas.</li>
+            <li><strong>Estilo e preferências estéticas</strong> — Se tiver preferências visuais, como iluminação RGB, cores específicas (preto, branco, etc.), ou um tema específico, mencione também.</li>
+          </ul>
+          <p>Essas informações ajudarão a criar uma configuração mais adequada às suas necessidades e expectativas.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: COMPONENTES ===== -->
+    <section id="componentes" class="doc-section">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="componentes-titulo">Escolha de Componentes</h2>
+        </header>
+
+        <!-- Subsection: Entendendo Gargalos -->
+        <article id="gargalos" class="doc-article">
+          <h3 id="gargalos-titulo">Entendendo Gargalos</h3>
+          <div class="gargalo-grid">
+
+            <div class="gargalo-item">
+              <h4 id="sistemas-dinamicos">Sistemas dinâmicos</h4>
+              <p>O computador é um sistema paralelo e interdependente. A carga de trabalho muda constantemente. Em jogos, por exemplo, ora a CPU é mais exigida, ora a GPU.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="medicoes-falhas">Medições simplificadas são falhas</h4>
+              <p>Dizer que "a CPU limita a GPU em 15%" ignora a natureza variável e multidimensional do sistema.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="dependencia-contexto">Dependência do contexto e da arquitetura</h4>
+              <p>Cada jogo e arquitetura de hardware usa os recursos de modo diferente. Diferentes configurações gráficas, resoluções, entre outros, influenciam qual será o gargalo. CPUs e GPUs modernas têm múltiplas unidades e comportamentos variáveis, tornando o "gargalo" algo fluido.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="baixa-previsibilidade">Baixa previsibilidade</h4>
+              <p>Mesmo medições precisas perdem validade com atualizações, novos jogos e mudanças tecnológicas.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="visao-pragmatica">Visão pragmática</h4>
+              <p>Um componente mais potente raramente é desperdício — ele melhora a eficiência geral, dá margem para o futuro e aumenta a estabilidade.</p>
+            </div>
+
+            <div class="gargalo-item">
+              <h4 id="engenharia-sistemas">Engenharia de sistemas</h4>
+              <p>Sistemas são projetados com folga e sinergia, não para uso total o tempo todo. Capacidade ociosa é reserva operacional, não desperdício.</p>
+            </div>
+
+          </div>
+
+          <div class="conclusion-block">
+            <p><strong>Conclusão:</strong> O conceito tradicional de gargalo é uma simplificação excessiva. O ideal é buscar equilíbrio e flexibilidade entre componentes, em vez de se guiar por métricas lineares de "limitação". Por exemplo, verifique o máximo de FPS que a CPU consegue processar em determinado jogo e analise se isso é suficiente para seu uso, buscando quanto de FPS sua GPU produz. No entanto, mesmo que a CPU limite um pouco (deixando a GPU ociosa), volte ao ponto de "Engenharia de Sistemas" para entender por que isso não necessariamente é prejudicial à sua experiência. E tenha em mente que essa medição será limitada e específica ao seu caso.</p>
+          </div>
+        </article>
+
+        <!-- Subsection: Placas-Mãe -->
+        <article class="doc-article">
+          <h3 id="placas-mae">Placas-Mãe</h3>
+
+          <h4 id="vrm">O que é o VRM de uma placa-mãe?</h4>
+          <p>O Módulo Regulador de Voltagem (VRM) de uma placa-mãe é essencial para gerenciar a entrega de energia. Ele pega a voltagem mais alta da fonte de alimentação (PSU), geralmente 12 volts, e a converte para a voltagem mais baixa e estável necessária pela CPU, comumente entre 0,9 e 1,5 volts. Esse processo garante que a CPU e outros componentes recebam energia limpa e confiável, o que é vital para a estabilidade e durabilidade do sistema, especialmente em tarefas exigentes ou overclocking.</p>
+          <p>Os VRMs são compostos por vários componentes, incluindo MOSFETs (chaves que controlam a corrente), bobinas (para conversão de voltagem), capacitores (para suavizar a energia) e um controlador PWM (que gerencia os pulsos de energia). Esse conjunto ajuda a evitar flutuações de voltagem que poderiam danificar o sistema.</p>
+          <p>Um detalhe interessante é que as placas-mãe frequentemente anunciam as fases do VRM, como "16+4", onde o primeiro número indica as fases de energia para a CPU e o segundo abrange outros componentes como a RAM. Mais fases podem significar uma melhor distribuição de energia, o que é particularmente útil para entusiastas que levam seus sistemas ao limite.</p>
+          <p>Para mais detalhes, confira explicações sobre <a href="https://www-velocitymicro-com.translate.goog/blog/what-are-motherboard-vrms/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">noções básicas de VRM</a> ou <a href="https://blog-logicalincrements-com.translate.goog/2019/02/what-are-how-many-motherboard-vrms-power-phases/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">contagem de fases</a>.</p>
+
+          <h4 id="form-factors">Form Factors de Placas-Mãe</h4>
+          <p>Mini-ITX, mATX, ATX e E-ATX são apenas form factors, ou seja, padrões de design que se diferenciam principalmente por suas dimensões. Essas dimensões possibilitam certas quantidades de recursos que uma placa-mãe pode oferecer, como slots de expansão, conectores e espaço para componentes. No entanto, a disponibilidade desses recursos pode variar de modelo para modelo, mesmo dentro do mesmo form factor.</p>
+          <p>O formato Micro-ATX (mATX) pode ser indicado por um "M" no nome da placa-mãe, logo após o chipset (ex.: B550M), e o Mini-ITX, por um "I" (ex.: B550I).</p>
+          <p>Em resumo, os form factors definem as dimensões e, consequentemente, as capacidades de expansão das placas-mãe, mas é crucial verificar as especificações de cada modelo para garantir que atenda às necessidades específicas do usuário.</p>
         </article>
 
         <!-- Subsection: Fontes de Alimentação -->
@@ -401,22 +381,6 @@
           </ul>
         </article>
 
-        <!-- Subsection: Placas-Mãe -->
-        <article class="doc-article">
-          <h3 id="placas-mae">Placas-Mãe</h3>
-
-          <h4 id="vrm">O que é o VRM de uma placa-mãe?</h4>
-          <p>O Módulo Regulador de Voltagem (VRM) de uma placa-mãe é essencial para gerenciar a entrega de energia. Ele pega a voltagem mais alta da fonte de alimentação (PSU), geralmente 12 volts, e a converte para a voltagem mais baixa e estável necessária pela CPU, comumente entre 0,9 e 1,5 volts. Esse processo garante que a CPU e outros componentes recebam energia limpa e confiável, o que é vital para a estabilidade e durabilidade do sistema, especialmente em tarefas exigentes ou overclocking.</p>
-          <p>Os VRMs são compostos por vários componentes, incluindo MOSFETs (chaves que controlam a corrente), bobinas (para conversão de voltagem), capacitores (para suavizar a energia) e um controlador PWM (que gerencia os pulsos de energia). Esse conjunto ajuda a evitar flutuações de voltagem que poderiam danificar o sistema.</p>
-          <p>Um detalhe interessante é que as placas-mãe frequentemente anunciam as fases do VRM, como "16+4", onde o primeiro número indica as fases de energia para a CPU e o segundo abrange outros componentes como a RAM. Mais fases podem significar uma melhor distribuição de energia, o que é particularmente útil para entusiastas que levam seus sistemas ao limite.</p>
-          <p>Para mais detalhes, confira explicações sobre <a href="https://www-velocitymicro-com.translate.goog/blog/what-are-motherboard-vrms/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">noções básicas de VRM</a> ou <a href="https://blog-logicalincrements-com.translate.goog/2019/02/what-are-how-many-motherboard-vrms-power-phases/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt-BR&_x_tr_pto=wapp" target="_blank" rel="noopener noreferrer">contagem de fases</a>.</p>
-
-          <h4 id="form-factors">Form Factors de Placas-Mãe</h4>
-          <p>Mini-ITX, mATX, ATX e E-ATX são apenas form factors, ou seja, padrões de design que se diferenciam principalmente por suas dimensões. Essas dimensões possibilitam certas quantidades de recursos que uma placa-mãe pode oferecer, como slots de expansão, conectores e espaço para componentes. No entanto, a disponibilidade desses recursos pode variar de modelo para modelo, mesmo dentro do mesmo form factor.</p>
-          <p>O formato Micro-ATX (mATX) pode ser indicado por um "M" no nome da placa-mãe, logo após o chipset (ex.: B550M), e o Mini-ITX, por um "I" (ex.: B550I).</p>
-          <p>Em resumo, os form factors definem as dimensões e, consequentemente, as capacidades de expansão das placas-mãe, mas é crucial verificar as especificações de cada modelo para garantir que atenda às necessidades específicas do usuário.</p>
-        </article>
-
         <!-- Subsection: Monitores -->
         <article class="doc-article">
           <h3 id="monitores">Monitores</h3>
@@ -431,18 +395,18 @@
       </div>
     </section>
 
-    <!-- ===== SECTION 5: CONEXÕES E INSTALAÇÃO ===== -->
+    <!-- ===== SECTION 3: CONEXÕES E INSTALAÇÃO ===== -->
     <section id="conexoes" class="doc-section doc-section--alt">
       <div class="section-inner">
         <header class="section-header">
-          <span class="section-num">05</span>
+          <span class="section-num">03</span>
           <h2 class="section-title" id="conexoes-titulo">Conexões e Instalação</h2>
         </header>
 
         <!-- Subsection: Direção do Fluxo de Ar -->
         <article class="doc-article">
           <h3 id="fluxo-ar">Direção do Fluxo de Ar das Ventoinhas</h3>
-          <img src="img/Air_flow_direction.webp" alt="Air flow direction guide">
+          <img src="img/Air_flow_direction.webp" alt="Desenho de uma ventoinha: o ar entra pela frente e sai pela traseira. As setas na moldura indicam a direção do ar e da rotação.">
           <p><strong>Importante:</strong> A direção do fluxo de ar e rotação é indicada pelas setas na moldura do cooler. Geralmente:</p>
           <ul>
             <li><strong>Frente (Front):</strong> Ar entrando (intake).</li>
@@ -453,12 +417,13 @@
         <!-- Subsection: Pressão do Gabinete -->
         <article class="doc-article">
           <h3 id="pressao-gabinete">Pressão do Gabinete</h3>
-          <p>Para definir a pressão interna do gabinete, o fator determinante não é apenas a quantidade de ventoinhas, mas o <strong>volume total de ar (CFM)</strong> movido.</p>
+          <p>Para definir a pressão interna do gabinete, o fator determinante não é apenas a quantidade de ventoinhas, mas o <strong>volume total de ar (CFM)</strong> movido. Nos desenhos, a frente do gabinete fica à direita: <span class="flow-in">setas azuis</span> mostram o ar entrando e <span class="flow-out">setas vermelhas</span>, o ar saindo.</p>
 
           <div class="pressure-grid">
             <div class="pressure-card pressure-card--positive">
               <div class="pressure-card__label">01</div>
               <h4 id="pressao-positiva">Pressão Positiva</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="Três entradas de ar na frente e uma saída atrás."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 48H142"/><path class="in" d="M150 42l-8 6 8 6"/><path class="flow in" d="M192 66H142"/><path class="in" d="M150 60l-8 6 8 6"/><path class="flow in" d="M192 84H142"/><path class="in" d="M150 78l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/></svg>
               <p><strong>Definição:</strong> Ocorre quando o fluxo de ar que entra é maior do que o que sai (Entrada &gt; Saída).</p>
               <p><strong>Como funciona:</strong> O excesso de ar dentro do gabinete é forçado a sair por todas as frestas e orifícios não preenchidos.</p>
               <p><strong>Vantagem (Poeira):</strong> É a melhor configuração para manter o PC limpo, <strong>desde que as ventoinhas de entrada possuam filtros de poeira</strong>. Como o ar está sempre "vazando" para fora pelas frestas, a poeira não consegue entrar por elas.</p>
@@ -468,6 +433,7 @@
             <div class="pressure-card pressure-card--negative">
               <div class="pressure-card__label">02</div>
               <h4 id="pressao-negativa">Pressão Negativa</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="Uma entrada de ar na frente e três saídas: uma atrás e duas em cima."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 76H142"/><path class="in" d="M150 70l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/><path class="flow out" d="M84 44V6"/><path class="out" d="M78 14l6-8 6 8"/><path class="flow out" d="M112 44V6"/><path class="out" d="M106 14l6-8 6 8"/></svg>
               <p><strong>Definição:</strong> Ocorre quando o fluxo de ar que sai é maior do que o que entra (Saída &gt; Entrada).</p>
               <p><strong>Como funciona:</strong> Cria-se um vácuo parcial dentro do gabinete. Para equilibrar a pressão, o ar externo é sugado para dentro por qualquer abertura disponível (fendas PCI, vãos do painel, etc.).</p>
               <p><strong>Vantagem (Térmica):</strong> Tende a ser muito eficiente para remover o ar quente gerado por componentes de alto consumo (como GPUs) rapidamente, evitando o efeito estufa interno.</p>
@@ -477,6 +443,7 @@
             <div class="pressure-card pressure-card--neutral">
               <div class="pressure-card__label">03</div>
               <h4 id="pressao-neutra">Pressão Neutra</h4>
+              <svg class="airflow" viewBox="0 0 200 112" role="img" aria-label="Duas entradas de ar na frente e duas saídas: uma atrás e uma em cima."><rect class="case" x="50" y="26" width="100" height="80" rx="4"/><path class="flow in" d="M192 54H142"/><path class="in" d="M150 48l-8 6 8 6"/><path class="flow in" d="M192 78H142"/><path class="in" d="M150 72l-8 6 8 6"/><path class="flow out" d="M58 54H10"/><path class="out" d="M18 48l-8 6 8 6"/><path class="flow out" d="M98 44V6"/><path class="out" d="M92 14l6-8 6 8"/></svg>
               <p><strong>Definição:</strong> Ocorre quando o fluxo de ar de entrada é exatamente igual ao de saída.</p>
               <p><strong>Como funciona:</strong> O ar atravessa o gabinete em um fluxo contínuo e sem resistência.</p>
               <p><strong>Realidade:</strong> É o cenário ideal teórico, mas muito difícil de atingir e manter na prática, pois variações na rotação (RPM) das ventoinhas e a resistência física dos componentes (cabos, dissipadores) alteram o fluxo constantemente.</p>
@@ -484,10 +451,25 @@
           </div>
         </article>
 
+        <!-- Subsection: Conectores da Fonte -->
+        <article class="doc-article">
+          <h3 id="conectores-fonte">Conectores da Fonte de Alimentação</h3>
+          <p>A fonte de alimentação possui diversos conectores:</p>
+          <ul class="plug-grid">
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="6" y="14" width="108" height="24" rx="2"/><path d="M50 14V9h20v5"/><path class="pins pins--small" d="M9 21h102M9 31h102"/></svg><strong>ATX 24 pinos</strong><span>Conector principal da placa-mãe.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="32" y="11" width="28" height="28" rx="2"/><path class="pins" d="M36 19h20M36 31h20"/><rect x="62" y="11" width="28" height="28" rx="2"/><path class="pins" d="M66 19h20M66 31h20"/></svg><strong>CPU 4+4 pinos</strong><span>Processador.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="32" y="11" width="40" height="28" rx="2"/><path class="pins" d="M36 19h32M36 31h32"/><rect x="74" y="11" width="16" height="28" rx="2"/><path class="pins" d="M78 19h8M78 31h8"/></svg><strong>PCIe 6+2 pinos</strong><span>Placa de vídeo (GPU).</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M12 14h96v26H12z"/><path d="M20 34V22h80"/><path class="pins pins--thin" d="M24 30h74"/></svg><strong>SATA</strong><span>Hub de ventoinhas, SSDs e HDDs.</span></li>
+            <li><svg viewBox="0 0 120 56" aria-hidden="true"><path d="M22 20l8-8h60l8 8v20H22z"/><g class="holes"><circle cx="37" cy="27" r="5"/><circle cx="52" cy="27" r="5"/><circle cx="68" cy="27" r="5"/><circle cx="83" cy="27" r="5"/></g></svg><strong>Conector molex</strong><span>Coolers baratos.</span></li>
+          </ul>
+          <p>Em fontes modulares, os cabos SATA e molex costumam usar as saídas marcadas SATA/PATA, e os do processador e da placa de vídeo, as marcadas PCIe/CPU.</p>
+          <p class="callout-warning">⚠ <strong>Atenção:</strong> Verifique se sua fonte possui os conectores necessários para todos os seus componentes.</p>
+        </article>
+
         <!-- Subsection: Painel Frontal -->
         <article class="doc-article">
           <h3 id="painel-frontal">Conectores de Painel Frontal (Front Panel Header)</h3>
-          <img src="img/Front_panel_guide.webp" alt="illustrative guide for the front panel cables">
+          <img src="img/Front_panel_guide.webp" alt="Pinagem do conector JFP1: Power LED e Power Switch em cima; HDD LED e Reset Switch embaixo.">
           <p>Ao conectar o painel frontal do gabinete à placa-mãe, você encontrará os seguintes conectores no conector JFP1:</p>
           <ul>
             <li><strong>Power LED</strong> — LED de energia.</li>
@@ -502,7 +484,7 @@
         <!-- Subsection: RGB e aRGB -->
         <article class="doc-article">
           <h3 id="rgb-argb">Conectores RGB e aRGB</h3>
-          <img src="img/Fan_and_aRGB_headers.webp" alt="illustrative guide for aRGB and fan headers">
+          <img src="img/Fan_and_aRGB_headers.webp" alt="Encaixes na placa-mãe: aRGB de 3 pinos, RGB de 4 pinos e ventoinhas de 3 e 4 pinos. Cabos com terminação VDG não devem ser usados.">
           <p class="callout-warning">⚠ <strong>IMPORTANTE:</strong> Não use cabos com terminação VDG!</p>
           <ul>
             <li><strong>Conectores RGB de 4 pinos NÃO funcionam</strong> quando conectados a um header aRGB de 3 pinos.</li>
@@ -511,113 +493,16 @@
           <p>Sempre verifique a compatibilidade entre o conector do cooler/tira LED e o header da placa-mãe antes de conectar.</p>
         </article>
 
-        <!-- Subsection: Conectores da Fonte -->
-        <article class="doc-article">
-          <h3 id="conectores-fonte">Conectores da Fonte de Alimentação</h3>
-          <p>A fonte de alimentação possui diversos conectores:</p>
-          <ul>
-            <li><strong>ATX 24-PIN:</strong> Conector principal da placa-mãe.</li>
-            <li><strong>Conectores SATA/PATA:</strong> Para hub de ventoinhas, ventoinhas molex, SSDs/HDDs.</li>
-            <li>
-              <strong>Conectores PCIe/CPU:</strong>
-              <ul>
-                <li>GPU: conector "6+2"</li>
-                <li>CPU: conector "4+4"</li>
-              </ul>
-            </li>
-            <li><strong>Conector molex</strong> — Para coolers baratos.</li>
-          </ul>
-          <p class="callout-warning">⚠ <strong>Atenção:</strong> Verifique se sua fonte possui os conectores necessários para todos os seus componentes.</p>
-        </article>
-
       </div>
     </section>
 
-    <!-- ===== SECTION 6: SISTEMA OPERACIONAL ===== -->
+    <!-- ===== SECTION 4: SISTEMA OPERACIONAL E BIOS ===== -->
     <section id="sistema" class="doc-section">
       <div class="section-inner">
         <header class="section-header">
-          <span class="section-num">06</span>
-          <h2 class="section-title" id="sistema-titulo">Sistema Operacional, Drivers e BIOS</h2>
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="sistema-titulo">Sistema Operacional e BIOS</h2>
         </header>
-
-        <!-- Subsection: Como instalar Windows -->
-        <article class="doc-article">
-          <h3 id="instalar-windows">Como instalar ou reinstalar o Windows com o Rufus</h3>
-          <p>Reinstalar o Windows pode corrigir rapidamente muitos problemas, como malware e falhas de driver. Este guia faz uma instalação limpa do Windows 11 com o Rufus, um programa gratuito que transforma um pendrive em instalador do Windows.</p>
-          <p class="callout-warning">⚠ <strong>Atenção:</strong> O Rufus apaga tudo o que estiver no pendrive, e a instalação limpa apaga seus arquivos, programas e configurações. Faça backup antes de começar e, se usar o BitLocker, guarde a chave de recuperação.</p>
-
-          <h4 id="prerequisitos-windows">Você precisará de:</h4>
-          <ul>
-            <li>Um pendrive de 16 GB ou mais. A imagem do Windows 11 tem entre 7 e 8 GB e pode não caber em um de 8 GB.</li>
-            <li>Um computador com Windows funcionando.</li>
-            <li>O <a href="https://rufus.ie/pt_BR/" target="_blank" rel="noopener noreferrer">Rufus</a>, baixado do site oficial.</li>
-            <li>A imagem (ISO) do Windows 11, baixada do <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">site da Microsoft</a>, na seção "Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64".</li>
-          </ul>
-
-          <h4 id="passos-windows">1. Crie o pendrive de instalação</h4>
-          <ol>
-            <li>Conecte o pendrive e abra o Rufus.</li>
-            <li>Em <strong>Dispositivo</strong>, confira se o pendrive certo está selecionado.</li>
-            <li>Em <strong>Seleção de Boot</strong>, clique em <strong>SELECIONAR</strong> e escolha a ISO do Windows 11.</li>
-            <li>Em <strong>Opções da Imagem</strong>, mantenha "Instalação padrão do Windows".</li>
-            <li>Em <strong>Esquema de partição</strong>, use "GPT" e, em <strong>Sistema de destino</strong>, "UEFI (não CSM)". Deixe o restante como está.</li>
-            <li>
-              Clique em <strong>INICIAR</strong>. O Rufus pergunta se você quer personalizar a instalação. Para uma instalação comum, deixe tudo desmarcado. As opções que mais geram dúvidas são:
-              <ul>
-                <li><strong>Remover a exigência de 4GB+ RAM, Secure Boot e TPM 2.0:</strong> Só para PCs que não atendem aos requisitos do Windows 11. A Microsoft <a href="https://support.microsoft.com/pt-br/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">não recomenda</a> e não garante atualizações nesses PCs.</li>
-                <li><strong>Remover a exigência de uma conta online da Microsoft:</strong> Permite usar o Windows com uma conta local.</li>
-                <li><strong>SILENCIOSAMENTE apagar o disco e instalar:</strong> Não marque. Essa opção apaga o primeiro disco que encontrar, sem pedir confirmação.</li>
-              </ul>
-            </li>
-            <li>Clique em <strong>OK</strong>, confirme o aviso de que o pendrive será apagado e aguarde a gravação terminar.</li>
-            <li>Opcional: copie para o pendrive o driver de rede (Wi-Fi ou Ethernet) do site da fabricante da sua placa-mãe. Ele ajuda se o Windows não reconhecer a internet, o que é comum em placas-mãe recentes.</li>
-          </ol>
-
-          <h4 id="instalar-pelo-pendrive">2. Instale o Windows</h4>
-          <ol>
-            <li>Conecte o pendrive ao PC que receberá o Windows e ligue-o.</li>
-            <li>Assim que o PC ligar, pressione várias vezes a tecla do menu de boot e escolha o pendrive. Em geral, é F8 (ASUS), F11 (MSI e ASRock) ou F12 (Gigabyte). Se não funcionar, consulte o manual da placa-mãe.</li>
-            <li>Escolha o idioma e o teclado.</li>
-            <li>Selecione "Instalar o Windows 11" e marque a caixa que confirma que tudo será excluído.</li>
-            <li>Se o instalador pedir a chave do produto e este PC já tinha o Windows ativado, clique em "Não tenho uma chave do produto" e escolha a mesma edição de antes (Home ou Pro, por exemplo).</li>
-            <li>
-              Na escolha do local de instalação, exclua as partições do disco que receberá o Windows, selecione o espaço não alocado e avance.
-              <p class="callout-warning">⚠ <strong>Atenção:</strong> Se houver mais de um disco, confira o tamanho de cada um antes de excluir qualquer partição. Na dúvida, desligue o PC e desconecte os outros discos.</p>
-            </li>
-            <li>Clique em "Instalar". O PC reiniciará algumas vezes. Se a primeira tela do instalador aparecer de novo, remova o pendrive e reinicie.</li>
-          </ol>
-
-          <h4 id="depois-de-instalar-windows">3. Depois de instalar</h4>
-          <ul>
-            <li><strong>Atualizações:</strong> Abra o Windows Update e instale tudo o que estiver disponível.</li>
-            <li><strong>Drivers:</strong> Baixe os da placa de vídeo e da placa-mãe nos sites das fabricantes.</li>
-            <li><strong>Ativação:</strong> Confira em Configurações &gt; Sistema &gt; Ativação. Se o PC já tinha uma licença digital da mesma edição, o Windows costuma ser reativado sozinho ao se conectar à internet. Se você trocou a placa-mãe, talvez seja preciso ativá-lo de novo.</li>
-          </ul>
-        </article>
-
-        <!-- Subsection: DDU -->
-        <article class="doc-article">
-          <h3 id="ddu">Display Driver Uninstaller (DDU)</h3>
-          <p>O DDU permite que você desinstale completamente drivers de GPU e áudio, indo além do que as ferramentas oficiais conseguem fazer. Isso ajuda muito no processo de solução de problemas.</p>
-          <h4 id="como-usar-ddu">Como usar:</h4>
-          <ol>
-            <li>Baixe o DDU no site <a href="https://www.guru3d.com/download/display-driver-uninstaller-download/" target="_blank" rel="noopener noreferrer">Guru3D</a>. Role a página até o final e selecione um espelho de download próximo de você. <strong>Não inicie o DDU ainda.</strong></li>
-            <li>Baixe o driver mais recente para sua GPU no site da Nvidia, AMD ou Intel.</li>
-            <li>
-              Inicie o Windows no <strong>Modo de Segurança</strong>:
-              <ul>
-                <li>Abra o menu Iniciar, clique na opção Energia.</li>
-                <li>Clique em Reiniciar enquanto segura a tecla Shift (e continue segurando).</li>
-                <li>Você deve chegar a uma tela azul com várias opções.</li>
-              </ul>
-            </li>
-            <li>Clique em: <strong>Solucionar problemas &gt; Opções Avançadas &gt; Configurações de Inicialização &gt; Reiniciar.</strong> Pressione <strong>4</strong> para iniciar no Modo de Segurança.</li>
-            <li><strong>É recomendável desconectar o PC da internet.</strong> Quando você finalizar o DDU e reiniciar o sistema, o Windows Update vai procurar um novo driver de vídeo e isso pode gerar conflitos. Tirar o cabo de rede ou desconectar do Wi-Fi resolve. Depois basta reconectar após a instalação do driver.</li>
-            <li>Enquanto estiver no Modo de Segurança, execute o DDU e clique em <strong>Limpar e Reiniciar</strong>.</li>
-            <li>Instale o driver que você baixou anteriormente.</li>
-          </ol>
-        </article>
 
         <!-- Subsection: BIOS -->
         <article class="doc-article">
@@ -640,26 +525,166 @@
           </div>
         </article>
 
+        <!-- Subsection: Como instalar Windows -->
+        <article class="doc-article">
+          <h3 id="instalar-windows">Como instalar ou reinstalar o Windows com o Rufus</h3>
+          <p>Reinstalar o Windows pode corrigir rapidamente muitos problemas, como malware e falhas de driver. Este guia faz uma instalação limpa do Windows 11 com o Rufus, um programa gratuito que transforma um pendrive em instalador do Windows.</p>
+          <p class="callout-warning">⚠ <strong>Atenção:</strong> O Rufus apaga tudo o que estiver no pendrive, e a instalação limpa apaga seus arquivos, programas e configurações. Faça backup antes de começar e, se usar o BitLocker, guarde a chave de recuperação.</p>
+
+          <h4 id="prerequisitos-windows">Você precisará de:</h4>
+          <ul>
+            <li>Um pendrive de 16 GB ou mais. A imagem do Windows 11 tem entre 7 e 8 GB e pode não caber em um de 8 GB.</li>
+            <li>Um computador com Windows funcionando.</li>
+            <li>Um celular ou outro aparelho com este guia aberto, porque o PC ficará sem ele durante a instalação.</li>
+            <li>O <a href="https://rufus.ie/pt_BR/" target="_blank" rel="noopener noreferrer">Rufus</a>, baixado do site oficial.</li>
+            <li>A imagem (ISO) do Windows 11, baixada do <a href="https://www.microsoft.com/pt-br/software-download/windows11" target="_blank" rel="noopener noreferrer">site da Microsoft</a>, na seção "Baixar imagem de disco (ISO) do Windows 11 para dispositivos x64".</li>
+          </ul>
+
+          <h4 id="passos-windows">1. Crie o pendrive de instalação</h4>
+          <ol class="steps">
+            <li>Conecte o pendrive e abra o Rufus.</li>
+            <li>Em <strong>Dispositivo</strong>, confira se o pendrive certo está selecionado.</li>
+            <li>Em <strong>Seleção de Boot</strong>, clique em <strong>SELECIONAR</strong> e escolha a ISO do Windows 11.</li>
+            <li>Em <strong>Opções da Imagem</strong>, mantenha "Instalação padrão do Windows".</li>
+            <li>Em <strong>Esquema de partição</strong>, use "GPT" e, em <strong>Sistema de destino</strong>, "UEFI (não CSM)". Deixe o restante como está.</li>
+            <li>
+              Clique em <strong>INICIAR</strong>. O Rufus pergunta se você quer personalizar a instalação. Para uma instalação comum, deixe tudo desmarcado. As opções que mais geram dúvidas são:
+              <ul>
+                <li><strong>Remover a exigência de 4GB+ RAM, Secure Boot e TPM 2.0:</strong> Só para PCs que não atendem aos requisitos do Windows 11. A Microsoft <a href="https://support.microsoft.com/pt-br/windows/windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1" target="_blank" rel="noopener noreferrer">não recomenda</a> e não garante atualizações nesses PCs.</li>
+                <li><strong>Remover a exigência de uma conta online da Microsoft:</strong> Permite usar o Windows com uma conta local.</li>
+                <li><strong>SILENCIOSAMENTE apagar o disco e instalar:</strong> Não marque. Essa opção apaga o primeiro disco que encontrar, sem pedir confirmação.</li>
+              </ul>
+            </li>
+            <li>Clique em <strong>OK</strong>, confirme o aviso de que o pendrive será apagado e aguarde a gravação terminar.</li>
+            <li>Opcional: copie para o pendrive o driver de rede (Wi-Fi ou Ethernet) do site da fabricante da sua placa-mãe. Ele ajuda se o Windows não reconhecer a internet, o que é comum em placas-mãe recentes.</li>
+          </ol>
+
+          <h4 id="instalar-pelo-pendrive">2. Instale o Windows</h4>
+          <ol class="steps">
+            <li>Conecte o pendrive ao PC que receberá o Windows e ligue-o.</li>
+            <li>Assim que o PC ligar, pressione várias vezes a tecla do menu de boot e escolha o pendrive. Em geral, é F8 (ASUS), F11 (MSI e ASRock) ou F12 (Gigabyte). Se não funcionar, consulte o manual da placa-mãe.</li>
+            <li>Escolha o idioma e o teclado.</li>
+            <li>Selecione "Instalar o Windows 11" e marque a caixa que confirma que tudo será excluído.</li>
+            <li>Se o instalador pedir a chave do produto e este PC já tinha o Windows ativado, clique em "Não tenho uma chave do produto" e escolha a mesma edição de antes (Home ou Pro, por exemplo).</li>
+            <li>
+              Na escolha do local de instalação, exclua as partições do disco que receberá o Windows, selecione o espaço não alocado e avance.
+              <p class="callout-warning">⚠ <strong>Atenção:</strong> Se houver mais de um disco, confira o tamanho de cada um antes de excluir qualquer partição. Na dúvida, desligue o PC e desconecte os outros discos.</p>
+            </li>
+            <li>Clique em "Instalar". O PC reiniciará algumas vezes. Se a primeira tela do instalador aparecer de novo, remova o pendrive e reinicie.</li>
+          </ol>
+
+          <h4 id="depois-de-instalar-windows">3. Depois de instalar</h4>
+          <ul>
+            <li><strong>Atualizações:</strong> Abra o Windows Update e instale tudo o que estiver disponível.</li>
+            <li><strong>Drivers:</strong> Baixe os da placa de vídeo e da placa-mãe nos sites das fabricantes.</li>
+            <li><strong>Ativação:</strong> Confira em Configurações &gt; Sistema &gt; Ativação. Se o PC já tinha uma licença digital da mesma edição, o Windows costuma ser reativado sozinho ao se conectar à internet. Se você trocou a placa-mãe, talvez seja preciso ativá-lo de novo.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5: SOLUÇÃO DE PROBLEMAS E SUPORTE ===== -->
+    <section id="problemas" class="doc-section doc-section--alt">
+      <div class="section-inner">
+        <header class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="problemas-titulo">Solução de Problemas e Suporte</h2>
+        </header>
+
         <!-- Subsection: Verificações de integridade do Windows -->
         <article class="doc-article">
           <h3 id="verificacoes-integridade">Verificações de Integridade do Windows</h3>
           <p>O Windows possui duas verificações de integridade principais para garantir que os arquivos do próprio sistema estejam em um estado estável. Além delas, o <code>chkdsk</code> verifica o disco em si.</p>
 
-          <h4 id="sfc-scannow"><code>sfc /scannow</code></h4>
+          <h4 id="sfc-scannow">Arquivos do Windows (SFC)</h4>
+          <div class="command"><code>sfc /scannow</code></div>
           <p>Executa o Verificador de Arquivos do Sistema (System File Checker) para procurar problemas nos arquivos do Windows, incluindo DLLs. Se encontrar algum problema, tentará corrigi-lo, mas nem sempre terá sucesso.</p>
 
-          <h4 id="dism"><code>DISM /Online /Cleanup-Image /ScanHealth</code> e <code>DISM /Online /Cleanup-Image /RestoreHealth</code></h4>
+          <h4 id="dism">Imagem do sistema (DISM)</h4>
+          <div class="command"><code>DISM /Online /Cleanup-Image /ScanHealth</code></div>
+          <div class="command"><code>DISM /Online /Cleanup-Image /RestoreHealth</code></div>
           <p>Os comandos DISM são outra verificação de saúde do Windows e funcionam como uma "segunda opinião" para encontrar outros problemas. O <code>/ScanHealth</code> analisa a imagem do sistema em busca de corrupção, e o <code>/RestoreHealth</code> tenta repará-la usando arquivos baixados do Windows Update.</p>
 
-          <h4 id="chkdsk"><code>chkdsk C: /f /r</code></h4>
+          <h4 id="chkdsk">Disco (chkdsk)</h4>
+          <div class="command"><code>chkdsk C: /f /r</code></div>
           <p>O comando chkdsk faz uma verificação do disco selecionado, neste caso o <code>C:</code>. O parâmetro <code>/f</code> tenta corrigir os erros encontrados, e o <code>/r</code> localiza setores defeituosos e tenta recuperar as informações legíveis. Como o <code>C:</code> está em uso, o Windows vai agendar a verificação para a próxima reinicialização.</p>
 
           <p class="callout-warning">⚠ <strong>Importante:</strong> As três verificações precisam ser executadas a partir de um Prompt de Comando como administrador ou do Prompt de Comando do ambiente de recuperação.</p>
         </article>
 
+        <!-- Subsection: DDU -->
+        <article class="doc-article">
+          <h3 id="ddu">Display Driver Uninstaller (DDU)</h3>
+          <p>O DDU permite que você desinstale completamente drivers de GPU e áudio, indo além do que as ferramentas oficiais conseguem fazer. Isso ajuda muito no processo de solução de problemas.</p>
+          <h4 id="como-usar-ddu">Como usar:</h4>
+          <ol class="steps">
+            <li>Baixe o DDU no site <a href="https://www.guru3d.com/download/display-driver-uninstaller-download/" target="_blank" rel="noopener noreferrer">Guru3D</a>. Role a página até o final e selecione um espelho de download próximo de você. <strong>Não inicie o DDU ainda.</strong></li>
+            <li>Baixe o driver mais recente para sua GPU no site da Nvidia, AMD ou Intel.</li>
+            <li>
+              Inicie o Windows no <strong>Modo de Segurança</strong>:
+              <ul>
+                <li>Abra o menu Iniciar, clique na opção Energia.</li>
+                <li>Clique em Reiniciar enquanto segura a tecla Shift (e continue segurando).</li>
+                <li>Você deve chegar a uma tela azul com várias opções.</li>
+              </ul>
+            </li>
+            <li>Clique em: <strong>Solucionar problemas &gt; Opções Avançadas &gt; Configurações de Inicialização &gt; Reiniciar.</strong> Pressione <strong>4</strong> para iniciar no Modo de Segurança.</li>
+            <li><strong>É recomendável desconectar o PC da internet.</strong> Quando você finalizar o DDU e reiniciar o sistema, o Windows Update vai procurar um novo driver de vídeo e isso pode gerar conflitos. Tirar o cabo de rede ou desconectar do Wi-Fi resolve. Depois basta reconectar após a instalação do driver.</li>
+            <li>Enquanto estiver no Modo de Segurança, execute o DDU e clique em <strong>Limpar e Reiniciar</strong>.</li>
+            <li>Instale o driver que você baixou anteriormente.</li>
+          </ol>
+        </article>
+
+        <!-- Subsection: Como fazer perguntas melhores -->
+        <article id="comunicacao" class="doc-article">
+          <span id="comunicacao-titulo"></span>
+          <h3 id="nao-peca-para-perguntar">Não Peça Para Perguntar, Apenas Pergunte</h3>
+          <p>Em salas de bate-papo (como fóruns ou canais de programação), muita gente começa com algo do tipo:</p>
+          <blockquote>"Alguém entende de Java por aí?"</blockquote>
+
+          <h4 id="pergunta-ruim">Por que esse tipo de pergunta é ruim?</h4>
+          <ul>
+            <li>Está pedindo mais do que aparenta: você solicita que alguém assuma responsabilidade e disponibilidade para resolver um problema, mesmo que esse problema possa não estar bem especificado.</li>
+            <li>Pode fazer com que pessoas, mesmo que saibam a resposta, não respondam por insegurança ou porque se sentem pressionadas.</li>
+            <li>Na pior das hipóteses, parece preguiça: é como dizer "não me dou ao trabalho de formular o problema direito, só me diga se alguém pode me ajudar".</li>
+          </ul>
+
+          <h4 id="solucao-forum">Solução</h4>
+          <p>Não peça permissão para fazer sua pergunta, simplesmente faça-a de forma direta e clara. Descreva o problema de forma objetiva. Isso aumenta as chances de alguém realmente interessado dedicar um tempo para ajudar.</p>
+
+          <div class="example-compare">
+            <div class="example-bad">
+              <span class="example-label">❌ Evite</span>
+              <p>"Alguém aí que conhece de Java?"</p>
+            </div>
+            <div class="example-good">
+              <span class="example-label">✅ Prefira</span>
+              <p>"Como faço [descrever problema específico] com Java? Aqui estão os detalhes que já tentei: [outras informações relevantes]."</p>
+            </div>
+          </div>
+
+          <p><strong>Fonte:</strong> <a href="https://dontasktoask.com/pt-br/" target="_blank" rel="noopener noreferrer">Não peça para perguntar, apenas pergunte</a></p>
+        </article>
+
+      <!-- Subsection: Suporte técnico -->
+        <article class="doc-article">
+          <h3 id="suporte-tecnico">Como obter melhor suporte técnico?</h3>
+          <p>Ao pedir ajuda, é crucial fornecer detalhes sobre o seu problema. Inclua todas essas informações em uma <strong>ÚNICA</strong> mensagem. Pois Aqueles que estão ajudando têm mais chances de responder quando possuem detalhes para analisar.</p>
+          <p>Exemplos de detalhes incluem:</p>
+          <ul>
+            <li>O item específico com o qual você está tendo problemas e tudo o que já tentou para resolvê-lo.</li>
+            <li>Se for um PC, liste todos os componentes e o sistema operacional (com sua versão).</li>
+            <li>Há quanto tempo o problema ocorre ou quantas vezes já aconteceu.</li>
+            <li>Se houver códigos ou mensagens de erro, liste todos.</li>
+            <li>Se for um problema de rede ou internet, informe os equipamentos que você está usando.</li>
+            <li>Se for uma Tela Azul da Morte (BSOD) ou falha no Windows, liste todos os códigos de erro, qualquer overclock, configurações de XMP/DOCP e quaisquer alterações recentes no sistema.</li>
+          </ul>
+        </article>
+
       </div>
     </section>
-    
+
   </main>
 
   <!-- ===== FOOTER ===== -->
